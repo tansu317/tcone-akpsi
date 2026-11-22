@@ -4,6 +4,7 @@ import { api } from '../api.js';
 import { persen, waktu } from '../format.js';
 import { useAuth } from '../auth.jsx';
 import { useToast, Disc, Donut, Icon, Shell } from '../ui.jsx';
+import { sorot, tandaiEvaluasi } from '../demo/kait.js';
 
 const OPSI = [
   ['DITERIMA', 'Terima hasil prediksi', 'S1 – Hasil prediksi dapat diterima sebagai informasi pendukung.', 'p-g'],
@@ -41,9 +42,11 @@ export default function Evaluasi() {
       setStatus('');
       setKeterangan('');
       muat();
+      tandaiEvaluasi(hasil.status);
       toast(`Hasil evaluasi tersimpan dengan status ${hasil.status}`);
     } catch (error) {
       setGalat(error.message);
+      sorot({ DITERIMA: 'US-05.1', DIKOREKSI: 'US-05.2', DITOLAK: 'US-05.3', DITANDAI: 'US-05.4' }[status]);
     }
   }
 

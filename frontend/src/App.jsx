@@ -15,6 +15,7 @@ import Disparitas from './pages/Disparitas.jsx';
 import DisparitasHasil from './pages/DisparitasHasil.jsx';
 import Laporan from './pages/Laporan.jsx';
 import { Audit, EvaluasiSaya, Riwayat, SesiChat } from './pages/Lain.jsx';
+import Demo from './pages/Demo.jsx';
 
 function Jaga({ children, peran }) {
   const { user, loading } = useAuth();
@@ -47,6 +48,7 @@ export default function App() {
       <Route path="/laporan" element={<Jaga peran={['Pimpinan']}><Laporan /></Jaga>} />
       <Route path="/laporan/:id" element={<Jaga peran={['Pimpinan']}><Laporan detail /></Jaga>} />
       <Route path="/audit" element={<Jaga><Audit /></Jaga>} />
+      <Route path="/demo" element={<Jaga><Demo /></Jaga>} />
       <Route path="*" element={<Navigate to={user ? '/home' : '/login'} replace />} />
     </Routes>
   );

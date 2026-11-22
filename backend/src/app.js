@@ -5,6 +5,7 @@ import auth from './routes/auth.js';
 import perkara from './routes/perkara.js';
 import prediksi from './routes/prediksi.js';
 import modul from './routes/modul.js';
+import demo from './routes/demo.js';
 import { query } from './db.js';
 import { spesifikasi } from './openapi.js';
 
@@ -26,6 +27,7 @@ app.use('/api/docs', swaggerUi.serve, swaggerUi.setup(spesifikasi, {
 app.use('/api/auth', auth);
 app.use('/api/perkara', perkara);
 app.use('/api/prediksi', prediksi);
+app.use('/api/demo', demo);
 app.use('/api', modul);
 
 app.use((_req, res) => {

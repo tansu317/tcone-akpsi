@@ -2,6 +2,7 @@ import { createContext, useContext, useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { api } from './api.js';
 import { useAuth } from './auth.jsx';
+import Rail from './demo/Rail.jsx';
 
 const ToastContext = createContext(() => {});
 export function useToast() { return useContext(ToastContext); }
@@ -83,6 +84,12 @@ export function Shell({ crumb, children }) {
   const [notif, setNotif] = useState({ belumDibaca: 0, daftar: [] });
   const [buka, setBuka] = useState(false);
   const [menuBuka, setMenuBuka] = useState(() => window.matchMedia('(min-width: 1101px)').matches);
+  const [railBuka, setRailBuka] = useState(() => sessionStorage.getItem('siproperti_rail') === '1');
+
+  function aturRail(nilai) {
+    sessionStorage.setItem('siproperti_rail', nilai ? '1' : '0');
+    setRailBuka(nilai);
+  }
 
   function pilihMenu(path) {
     navigate(path);
@@ -121,6 +128,7 @@ export function Shell({ crumb, children }) {
         <div className="nav">
           <button type="button" className="ham" aria-label="Menu navigasi" aria-expanded={menuBuka} onClick={() => setMenuBuka((v) => !v)}>≡</button>
           <div className="rt">
+            <button type="button" className={`demo-nav${railBuka ? ' on' : ''}`} onClick={() => aturRail(!railBuka)}>Pengecekan Demo</button>
             <button className="bell" onClick={() => setBuka((v) => !v)} aria-label="Notifikasi">
               <Icon name="bell" size={18} />
               {notif.belumDibaca ? <i>{notif.belumDibaca}</i> : null}
@@ -140,6 +148,7 @@ export function Shell({ crumb, children }) {
         </div>
         <div className="crumb"><Icon name="home" /> › {crumb}</div>
         <div className="content">{children}</div>
+        {railBuka ? <Rail onTutup={() => aturRail(false)} /> : null}
       </div>
     </div>
   );

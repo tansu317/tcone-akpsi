@@ -3,6 +3,7 @@ import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { api } from '../api.js';
 import { useAuth } from '../auth.jsx';
 import { Alert, Shell } from '../ui.jsx';
+import { tandaiPrediksi } from '../demo/kait.js';
 
 export default function Proses() {
   const { perkaraId } = useParams();
@@ -28,6 +29,7 @@ export default function Proses() {
       if (respon && indeks >= batas) {
         selesai = true;
         clearInterval(timer);
+        tandaiPrediksi(state.nomor, respon.berhasil ? 'Prediksi tersimpan' : (respon.pesan || 'Generate berhenti'));
         if (respon.berhasil) navigate(`/prediksi/${respon.prediksiId}`, { replace: true });
         else setHasil(respon);
         return;

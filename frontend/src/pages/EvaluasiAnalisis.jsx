@@ -1,8 +1,9 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { api } from '../api.js';
 import { useAuth } from '../auth.jsx';
 import { useToast, Disc, Shell } from '../ui.jsx';
+import { tandai } from '../demo/kait.js';
 
 const OPSI = [
   ['SETUJU', 'Setuju dengan hasil analisis', 'S-1 – Analisis relevan dan sesuai dengan perkara.'],
@@ -20,6 +21,7 @@ export default function EvaluasiAnalisis() {
   const [nilai, setNilai] = useState({});
   const [alasan, setAlasan] = useState('');
   const [galat, setGalat] = useState('');
+  const tersimpan = useRef(false);
 
   useEffect(() => { api(`/prediksi/${id}/analisis`).then(setData).catch((e) => setGalat(e.message)); }, [id]);
 
@@ -30,10 +32,13 @@ export default function EvaluasiAnalisis() {
         method: 'POST',
         body: { prediksiId: id, status, alasan, nilai: komponen.map((_, i) => nilai[i]) },
       });
+      tersimpan.current = true;
+      tandai(status === 'TIDAK SETUJU' ? 'US-06.2' : 'US-06.1', `Evaluasi analisis ${status}`);
       toast('Evaluasi hasil analisis tersimpan');
       navigate(`/evaluasi/${id}`);
     } catch (error) {
       setGalat(error.message);
+      tandai('US-06.4', error.message);
     }
   }
 
@@ -79,7 +84,7 @@ export default function EvaluasiAnalisis() {
             {galat ? <div className="err">{galat}</div> : null}
             <div className="btns">
               <button className="btn bp" disabled={!status} onClick={simpan}>Simpan Evaluasi Analisis</button>
-              <button className="btn" onClick={() => navigate(`/evaluasi/${id}`)}>Kembali</button>
+              <button className="btn" onClick={() => { if (!tersimpan.current) tandai('US-06.3', 'Kembali tanpa menyimpan'); navigate(`/evaluasi/${id}`); }}>Kembali</button>
             </div>
           </div>
         </div>

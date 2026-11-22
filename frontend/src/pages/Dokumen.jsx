@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { api, unduhTeks } from '../api.js';
 import { Alert, Disc, Icon, Shell } from '../ui.jsx';
+import { tandai, tandaiDokumen } from '../demo/kait.js';
 
 export default function Dokumen() {
   const { id, putusanId } = useParams();
@@ -9,8 +10,8 @@ export default function Dokumen() {
   const [data, setData] = useState(null);
   const [galat, setGalat] = useState('');
   useEffect(() => {
-    api(`/prediksi/${id}/pembanding/${putusanId}`).then(setData).catch((e) => {
-      if (e.status === 502) navigate(`/banding/${id}`, { replace: true, state: { galat: e.message } });
+    api(`/prediksi/${id}/pembanding/${putusanId}`).then((hasil) => { setData(hasil); tandaiDokumen(hasil); }).catch((e) => {
+      if (e.status === 502) { tandai('US-04.3', e.message); navigate(`/banding/${id}`, { replace: true, state: { galat: e.message } }); }
       else setGalat(e.message);
     });
   }, [id, putusanId, navigate]);

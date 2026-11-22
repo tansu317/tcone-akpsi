@@ -3,13 +3,20 @@ import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { api } from '../api.js';
 import { koma } from '../format.js';
 import { Alert, Disc, Icon, Shell } from '../ui.jsx';
+import { tandai, tandaiBandingKosong } from '../demo/kait.js';
 
 export default function Banding() {
   const { id } = useParams();
   const navigate = useNavigate();
   const { state } = useLocation();
   const [data, setData] = useState(null);
-  useEffect(() => { api(`/prediksi/${id}`).then(setData); }, [id]);
+  useEffect(() => {
+    api(`/prediksi/${id}`).then((hasil) => {
+      setData(hasil);
+      if (!hasil.putusanSejenis?.length) tandaiBandingKosong(hasil.perkara?.nomorSengketa);
+    });
+  }, [id]);
+  useEffect(() => { if (state?.galat) tandai('US-04.3', state.galat); }, [state?.galat]);
   const daftar = data?.putusanSejenis || [];
   return (
     <Shell crumb={<>Prediksi Putusan › <b>Bandingkan Putusan Sejenis</b></>}>

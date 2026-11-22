@@ -3,6 +3,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { api } from '../api.js';
 import { koma, waktu } from '../format.js';
 import { useToast, Alert, Icon, Pager, Shell } from '../ui.jsx';
+import { tandai } from '../demo/kait.js';
 
 const WARNA = {
   'Menunggu Peninjauan': 'p-o',
@@ -58,6 +59,8 @@ function Detail() {
     setGalat('');
     try {
       setData(await api(`/disparitas/laporan/${id}`, { method: 'PATCH', body: { status, catatan } }));
+      if (status === 'Diabaikan') tandai('US-09.3', 'Temuan diabaikan');
+      if (status === 'Ditindaklanjuti') tandai('US-09.2', 'Tindak lanjut tersimpan');
       toast(`Status laporan menjadi ${status}`);
     } catch (error) {
       setGalat(error.message);

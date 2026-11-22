@@ -3,6 +3,7 @@ import { Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { api } from '../api.js';
 import { koma } from '../format.js';
 import { useToast, Alert, Shell } from '../ui.jsx';
+import { sorot, tandai } from '../demo/kait.js';
 
 export default function DisparitasHasil() {
   const { state } = useLocation();
@@ -25,10 +26,14 @@ export default function DisparitasHasil() {
     const data = await api('/disparitas/simpan', { method: 'POST', body: { perkaraId: awal.perkaraId } });
     if (!data.tersimpan) {
       setGagal(data.pesan);
+      sorot('US-09.7');
       return;
     }
     setGagal('');
     setSimpan(data.laporan);
+    if (gagal) tandai('US-09.7', 'Simpan ulang berhasil');
+    else if (!data.laporan.adaIndikasi) tandai('US-09.1', awal.nomorSengketa);
+    else sorot('US-09.2');
     toast(data.laporan.adaIndikasi ? 'Laporan disparitas tersimpan. Status Menunggu Peninjauan' : 'Hasil deteksi disimpan sebagai riwayat analisis');
   }
   return (

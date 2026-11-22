@@ -4,6 +4,7 @@ import { api } from '../api.js';
 import { persen } from '../format.js';
 import { useAuth } from '../auth.jsx';
 import { useToast, Alert, Disc, Shell } from '../ui.jsx';
+import { sorot, tandai, tandaiChat } from '../demo/kait.js';
 
 const FB_AWAL = { jenis: '', rating: 0, kategori: [], penjelasan: '', err: '' };
 
@@ -42,17 +43,22 @@ export default function Chat() {
       const data = await api(`/chat/sesi/${sesi.id}/pesan`, { method: 'POST', body: { jenis, isi } });
       setSesi(data);
       setIsi('');
+      const balasan = data.pesan?.at(-1);
+      if (balasan?.tanpaRujukan) sorot('US-07.5');
+      else tandaiChat(jenisList.findIndex((item) => item.jenis === jenis));
     } catch (error) {
       setGalat(error.message);
     }
   }
 
   function susunUlang() {
+    if (sesi?.pesan?.at(-1)?.tanpaRujukan) tandai('US-07.5', 'Susun ulang pertanyaan tanpa rujukan');
     setIsi('');
     kotak.current?.focus();
   }
 
   async function akhiri() {
+    if (sesi?.pesan?.at(-1)?.tanpaRujukan) tandai('US-07.6', 'Akhiri karena rujukan tidak ditemukan');
     await api(`/chat/sesi/${sesi.id}/akhiri`, { method: 'POST' });
     toast('Percakapan disimpan dan sesi ditutup');
     navigate(`/prediksi/${id}`);
@@ -62,10 +68,12 @@ export default function Chat() {
     setGalat('');
     try {
       await api('/chat/feedback', { method: 'POST', body: { ...fb, prediksiId: id, percakapanId: sesi.id } });
+      tandai(fb.jenis === 'Tidak Sesuai' ? 'US-08.2' : 'US-08.1', `Feedback ${fb.jenis}`);
       setFb(null);
       toast('Feedback telah tersimpan dan dikaitkan dengan hasil prediksi serta percakapan ChatAI');
     } catch (error) {
       setFb({ ...fb, err: error.message });
+      tandai('US-08.3', error.message);
     }
   }
 

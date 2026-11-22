@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { api } from '../api.js';
 import { Alert, Icon, Pager, Shell } from '../ui.jsx';
+import { sorotDisparitas, tandaiDisparitasGagal } from '../demo/kait.js';
 
 export default function Disparitas() {
   const navigate = useNavigate();
@@ -36,6 +37,9 @@ export default function Disparitas() {
         },
       },
     }).catch((e) => setGalat(e.message));
+    const nomor = rows.find((r) => r.id === sel)?.nomorSengketa;
+    if (hasil?.mode === 'berhenti') tandaiDisparitasGagal(nomor, hasil.pesan);
+    else if (nomor) sorotDisparitas(nomor);
     if (hasil) navigate('/disparitas/hasil', { state: { hasil } });
   }
 
@@ -55,7 +59,7 @@ export default function Disparitas() {
         <div className="dtc"><span>Search: <input value={q} onChange={(e) => setQ(e.target.value)} /></span></div>
         <table><thead><tr><th></th><th>No. Sengketa</th><th>Nama Pemohon</th><th>Jenis Pajak</th><th>Majelis</th><th>Amar Draf Putusan</th><th>Putusan Sejenis</th></tr></thead>
           <tbody>{tampil.map((d) => (
-            <tr key={d.id} className={`clk ${sel === d.id ? 'sel' : ''}`} onClick={() => setSel(d.id)}>
+            <tr key={d.id} className={`clk ${sel === d.id ? 'sel' : ''}`} onClick={() => { setSel(d.id); sorotDisparitas(d.nomorSengketa); }}>
               <td><input type="radio" checked={sel === d.id} readOnly /></td>
               <td>{d.nomorSengketa}</td><td>{d.namaPemohon}</td><td>{d.jenisPajak}</td><td>{d.majelis}</td><td>{d.amarDraf}</td><td>{d.jumlahSejenis}</td>
             </tr>

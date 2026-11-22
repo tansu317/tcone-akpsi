@@ -4,6 +4,7 @@ import { api } from '../api.js';
 import { rupiah, tgl } from '../format.js';
 import { useAuth } from '../auth.jsx';
 import { useToast, Alert, Icon, Pager, Shell } from '../ui.jsx';
+import { sorotSengketa, tandai } from '../demo/kait.js';
 
 const FILTER_AWAL = { jenisPajak: '', statusPrediksi: '', kelengkapan: '', tco: '', selesaiDari: '', selesaiSampai: '' };
 
@@ -46,7 +47,9 @@ export default function Daftar() {
 
   async function pilih(id) {
     try {
-      setModal(await api(`/perkara/${id}/pilih`, { method: 'POST' }));
+      const data = await api(`/perkara/${id}/pilih`, { method: 'POST' });
+      setModal(data);
+      sorotSengketa(data.nomorSengketa);
     } catch (error) {
       setGalat(error.message);
     }
@@ -54,6 +57,7 @@ export default function Daftar() {
 
   async function batal(alasan) {
     const id = modal.id;
+    if (!modal.dapatDipilih) tandai(alasan === 'pilih_lain' ? 'US-02.3' : 'US-02.2', `${alasan} ${modal.nomorSengketa}`);
     setModal(null);
     if (alasan === 'pilih_lain') setSel(null);
     try {
@@ -66,7 +70,9 @@ export default function Daftar() {
   }
 
   function generate(id) {
-    navigate(`/proses/${id}`, { state: { kunci: crypto.randomUUID() } });
+    const nomor = modal?.nomorSengketa || rows.find((r) => r.id === id)?.nomorSengketa;
+    if (modal?.dapatDipilih) tandai('US-02.1', `Konfirmasi ${nomor || ''}`);
+    navigate(`/proses/${id}`, { state: { kunci: crypto.randomUUID(), nomor } });
   }
 
   const ubah = (kunci) => (e) => setFilter({ ...filter, [kunci]: e.target.value });
@@ -127,7 +133,7 @@ export default function Daftar() {
               </thead>
               <tbody>
                 {tampil.map((s) => panitera ? (
-                  <tr key={s.id} className={`clk ${sel === s.id ? 'sel' : ''}`} onClick={() => setSel(s.id)}>
+                  <tr key={s.id} className={`clk ${sel === s.id ? 'sel' : ''}`} onClick={() => { setSel(s.id); sorotSengketa(s.nomorSengketa); }}>
                     <td>{s.nomorSengketa}</td><td>{s.namaPemohon}</td><td>{s.jenisPajak}</td><td>{s.masaPajak || '–'}</td><td>{s.panitera}</td><td>{tgl(s.tanggalMasuk)}</td><td>{tgl(s.tanggalSelesai)}</td><td>{s.statusUcap}</td>
                     <td><Kelengkapan s={s} /></td><td><Tco s={s} /></td><td><StatusPrediksi s={s} /></td>
                     <td><span className="dot" style={{ background: s.prediksi ? '#00a65a' : '#dd4b39' }} /></td>

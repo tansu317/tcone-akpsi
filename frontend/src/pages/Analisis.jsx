@@ -3,6 +3,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { api } from '../api.js';
 import { koma, persen, rupiah } from '../format.js';
 import { Alert, Disc, Shell } from '../ui.jsx';
+import { tandaiAnalisis } from '../demo/kait.js';
 
 function Kotak({ judul, children }) {
   return <div className="box"><div className="bh">{judul}</div><div className="bb">{children}</div></div>;
@@ -17,7 +18,7 @@ export default function Analisis() {
   useEffect(() => {
     setGalat('');
     setData(null);
-    api(`/prediksi/${id}/analisis`).then(setData).catch((e) => setGalat(e.message));
+    api(`/prediksi/${id}/analisis`).then((hasil) => { setData(hasil); tandaiAnalisis(hasil, percobaan); }).catch((e) => setGalat(e.message));
   }, [id, percobaan]);
 
   return (
