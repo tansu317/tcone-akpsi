@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { api } from '../api.js';
 import { persen, waktu } from '../format.js';
 import { Icon, Pager, Shell } from '../ui.jsx';
+import { tandaiKebutuhan } from '../demo/kait.js';
 
 export function Riwayat() {
   const navigate = useNavigate();
@@ -58,7 +59,7 @@ export function SesiChat() {
         <table><thead><tr><th>Sesi</th><th>Prediksi</th><th>Mulai</th><th>Jumlah pesan</th><th>Status</th><th>Aksi</th></tr></thead>
           <tbody>{rows.length ? rows.map((c) => (
             <tr key={c.id}><td>{c.kode}</td><td>{c.prediksi}</td><td>{waktu(c.mulaiPada)}</td><td>{c.jumlahPesan}</td><td>{c.status}</td>
-              <td><button className="btn bp" onClick={() => navigate(`/chat/${c.prediksiId}`)}>Buka Kembali</button></td></tr>
+              <td><button className="btn bp" onClick={() => { tandaiKebutuhan(['FR-6.5'], 'Sesi chat dibuka kembali'); navigate(`/chat/${c.prediksiId}`); }}>Buka Kembali</button></td></tr>
           )) : <tr><td colSpan="6" className="small">Belum ada sesi</td></tr>}</tbody>
         </table>
       </div></div>
@@ -70,7 +71,12 @@ export function Audit() {
   const [rows, setRows] = useState([]);
   const [q, setQ] = useState('');
   useEffect(() => {
-    const t = setTimeout(() => { api(`/audit?q=${encodeURIComponent(q)}`).then(setRows); }, 200);
+    const t = setTimeout(() => {
+      api(`/audit?q=${encodeURIComponent(q)}`).then((data) => {
+        setRows(data);
+        if (data.length) tandaiKebutuhan(['FR-8.2'], 'Jejak audit tampil');
+      });
+    }, 200);
     return () => clearTimeout(t);
   }, [q]);
   return (

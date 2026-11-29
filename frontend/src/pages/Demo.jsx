@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { api } from '../api.js';
 import { useAuth } from '../auth.jsx';
 import { useToast, Shell } from '../ui.jsx';
-import { AKUN_DEMO, BR, FR, NFR, USE_CASE } from '../demo/katalog.js';
+import { AKUN_DEMO, BR, BUKAN_OTOMATIS, FR, NFR, SYARAT_UKUR, US_UTAMA_BR, USE_CASE } from '../demo/katalog.js';
 import { ACARA_DEMO, bacaCek, bacaJejak, catat, resetLokal, setCek, sorot } from '../demo/jejak.js';
 
 const TAB = [
@@ -220,17 +220,37 @@ export default function Demo() {
 }
 
 function Req({ judul, daftar, cek, onToggle }) {
-  const selesai = daftar.filter(([id]) => cek[id]).length;
+  const otomatis = daftar.filter(([id]) => !BUKAN_OTOMATIS[id]);
+  const selesai = otomatis.filter(([id]) => cek[id]).length;
+  const pernyataan = daftar.length - otomatis.length;
   return (
     <div className="box">
-      <div className="bh">{judul}<span>{selesai}/{daftar.length}</span></div>
+      <div className="bh">{judul}<span>{selesai}/{otomatis.length} otomatis{pernyataan ? ` · ${pernyataan} pernyataan` : ''}</span></div>
       <div className="bb demo-req-list">
-        {daftar.map(([id, teks, meta]) => (
-          <label key={id}>
-            <input type="checkbox" checked={!!cek[id]} onChange={() => onToggle(id)} />
-            <span><b>{id}</b> {teks} {meta ? <small>{meta}</small> : null}</span>
-          </label>
-        ))}
+        {daftar.map(([id, teks, meta]) => {
+          const penjelasan = BUKAN_OTOMATIS[id];
+          if (penjelasan) {
+            return (
+              <div key={id} className="demo-nyata">
+                <b>{id}</b> {teks} {meta ? <small>{meta}</small> : null}
+                <em>{penjelasan}</em>
+              </div>
+            );
+          }
+          return (
+            <label key={id}>
+              <input type="checkbox" checked={!!cek[id]} onChange={() => onToggle(id)} />
+              <span>
+                <b>{id}</b> {teks} {meta ? <small>{meta}</small> : null}
+                {(SYARAT_UKUR[id] || US_UTAMA_BR[id]) ? (
+                  <small className="demo-syarat">
+                    {SYARAT_UKUR[id] || `Tercentang bila US utama selesai: ${US_UTAMA_BR[id].join(', ')}.`}
+                  </small>
+                ) : null}
+              </span>
+            </label>
+          );
+        })}
       </div>
     </div>
   );

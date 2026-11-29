@@ -1,4 +1,8 @@
-import { sorot, tandai } from './jejak.js';
+import { sorot, tandai, tandaiSemua } from './jejak.js';
+
+export function tandaiKebutuhan(ids, keterangan) {
+  return tandaiSemua(ids, keterangan, { sorot: false });
+}
 
 const PREDIKSI = {
   '000437162025': 'US-01.1',
@@ -26,8 +30,13 @@ export function sorotSengketa(nomor) {
   if (id) sorot(id);
 }
 
-export function tandaiPrediksi(nomor, keterangan) {
+export function tandaiPrediksi(nomor, keterangan, ekstra = {}) {
   tandai(PREDIKSI[nomor], keterangan || `Generate ${nomor}`);
+  const ids = [];
+  if (keterangan === 'Prediksi tersimpan') ids.push('FR-2.1', 'FR-2.2', 'FR-2.4');
+  if (nomor === '000451162025') ids.push('FR-2.1');
+  if (ekstra.ms != null && ekstra.ms <= 30000 && keterangan === 'Prediksi tersimpan') ids.push('NFR-2.2');
+  tandaiKebutuhan(ids, keterangan || `Generate ${nomor}`);
 }
 
 export function tandaiAnalisis(data, percobaan) {
@@ -41,6 +50,10 @@ export function tandaiAnalisis(data, percobaan) {
   else if (!data.dasarHukum?.length) tandai('US-03.4', 'Dasar hukum tidak ditemukan');
   else if (!data.putusanPembanding?.length) tandai('US-03.5', 'Putusan relevan tidak ditemukan');
   else tandai('US-03.1', data.perkara.nomorSengketa);
+  const kebutuhan = [];
+  if (data.faktor?.length) kebutuhan.push('FR-3.2');
+  if (data.argumen?.length || data.dasarHukum?.length) kebutuhan.push('FR-3.3');
+  tandaiKebutuhan(kebutuhan, 'Analisis hasil prediksi');
 }
 
 export function tandaiBandingKosong(nomor) {
@@ -53,10 +66,14 @@ export function tandaiDokumen(data) {
   if (nomor.includes('PUT-012345')) tandai('US-04.1', nomor);
   else if (!data?.sorotan && nomor.includes('PUT-007712')) tandai('US-04.4', 'OCR gagal, dokumen tanpa sorotan');
   else sorot('US-04.1');
+  if ((data?.aspek?.length || 0) >= 5) tandaiKebutuhan(['FR-4.4'], 'Perbandingan lima aspek');
 }
 
 export function tandaiEvaluasi(status) {
   tandai(EVALUASI[status], `Evaluasi ${status}`);
+  const ids = ['FR-5.4'];
+  if (status === 'DITOLAK') ids.push('FR-5.2');
+  tandaiKebutuhan(ids, `Evaluasi ${status}`);
 }
 
 export function tandaiChat(indeksJenis) {
@@ -70,6 +87,7 @@ export function sorotDisparitas(nomor) {
 
 export function tandaiDisparitasGagal(nomor, pesan) {
   tandai(DISPARITAS_GAGAL[nomor], pesan || nomor);
+  if (nomor === '000365152025') tandaiKebutuhan(['FR-7.6'], pesan || 'Hitung disparitas ditolak');
 }
 
 export { sorot, tandai };

@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { api } from '../api.js';
 import { Alert, Icon, Pager, Shell } from '../ui.jsx';
-import { sorotDisparitas, tandaiDisparitasGagal } from '../demo/kait.js';
+import { sorotDisparitas, tandaiDisparitasGagal, tandaiKebutuhan } from '../demo/kait.js';
 
 export default function Disparitas() {
   const navigate = useNavigate();
@@ -24,6 +24,8 @@ export default function Disparitas() {
 
   async function jalankan() {
     setGalat('');
+    const mulai = performance.now();
+    tandaiKebutuhan(['FR-7.1'], 'Parameter dan putusan disparitas dipilih');
     const hasil = await api('/disparitas/deteksi', {
       method: 'POST',
       body: {
@@ -40,7 +42,7 @@ export default function Disparitas() {
     const nomor = rows.find((r) => r.id === sel)?.nomorSengketa;
     if (hasil?.mode === 'berhenti') tandaiDisparitasGagal(nomor, hasil.pesan);
     else if (nomor) sorotDisparitas(nomor);
-    if (hasil) navigate('/disparitas/hasil', { state: { hasil } });
+    if (hasil) navigate('/disparitas/hasil', { state: { hasil: { ...hasil, ms: performance.now() - mulai } } });
   }
 
   return (

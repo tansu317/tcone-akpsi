@@ -196,6 +196,42 @@ export const NFR = [
   ['NFR-4.2', 'Bahasa Indonesia dan istilah hukum pajak.', 'Kegunaan'],
 ];
 
+export const BUKAN_OTOMATIS = {
+  'FR-2.7': 'Demo ini tidak mensimulasikan kegagalan model. Yang bisa dilihat hanya generate yang berhenti karena data tidak ada di Tax Court One atau berkas tidak lengkap.',
+  'FR-4.3': 'Daftar putusan sejenis tidak memiliki saringan pada layar perbandingan.',
+  'FR-5.5': 'Halaman evaluasi menampilkan riwayat, bukan ringkasan statistik agregat.',
+  'FR-6.7': 'Feedback tersimpan pada daftar evaluasi hakim. Tidak ada layar pengelola model yang menerima feedback.',
+  'NFR-1.1': 'Aplikasi memang dibuka lewat peramban, tetapi pemakaian di jaringan internal tidak dapat dibuktikan dari sesi demo.',
+  'NFR-1.2': 'Tidak ada jejak di layar yang membuktikan basis data sumber tidak ditulis balik.',
+  'NFR-1.3': 'Demo tidak menyediakan cara mematikan ChatAI untuk membuktikan prediksi tetap berjalan.',
+  'NFR-1.4': 'Cadangan harian dan pemulihan dalam 24 jam tidak dijalankan di demo.',
+  'NFR-1.5': 'Ketersediaan 99% pada jam kerja tidak terukur dalam satu sesi.',
+  'NFR-2.6': 'Beban 100 pengguna bersamaan tidak diuji di demo.',
+  'NFR-3.1': 'Batas waktu sesi tidak ditunggu sampai habis di demo.',
+  'NFR-3.3': 'Demo lokal memakai HTTP. Enkripsi saat transit dan saat disimpan tidak terlihat di antarmuka.',
+  'NFR-3.4': 'Konteks chat ditampilkan dalam bentuk teranonimkan, tetapi zero data egress tidak dapat dibuktikan dari layar.',
+  'NFR-3.5': 'Jejak audit dapat dibuka, tetapi sifat append-only dan retensi minimal 5 tahun tidak terbukti di demo.',
+  'NFR-3.6': 'Kepatuhan terhadap UU PDP dan ketentuan pajak tidak dicentang dari tindakan di aplikasi.',
+  'NFR-4.2': 'Antarmuka memakai bahasa Indonesia, tetapi kecocokan tiap istilah hukum tidak diukur otomatis.',
+};
+
+export const SYARAT_UKUR = {
+  'NFR-2.1': 'Tercentang bila daftar sengketa selesai dimuat dalam 3 detik.',
+  'NFR-2.2': 'Tercentang bila satu generate selesai dalam 30 detik.',
+  'NFR-2.3': 'Tercentang bila daftar putusan sejenis selesai dimuat dalam 10 detik.',
+  'NFR-2.4': 'Tercentang bila balasan ChatAI tiba dalam 45 detik.',
+  'NFR-2.5': 'Tercentang bila deteksi disparitas selesai dalam 60 detik.',
+  'NFR-2.7': 'Tercentang bila akurasi model yang dipakai pada hasil prediksi mencapai 70%.',
+};
+
+export const US_UTAMA_BR = USE_CASE.reduce((peta, uc) => {
+  const utama = uc.skenario.filter((s) => s.jenis === 'best').map((s) => s.id);
+  for (const br of uc.br) {
+    peta[br] = [...new Set([...(peta[br] || []), ...utama])];
+  }
+  return peta;
+}, {});
+
 export const BR = [
   ['BR-01', 'Prediksi putusan dan integrasi berkas dari Tax Court One.', 'UC-01, UC-02'],
   ['BR-02', 'Analisis hasil prediksi yang dapat dijelaskan.', 'UC-03'],

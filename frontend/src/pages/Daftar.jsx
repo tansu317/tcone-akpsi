@@ -4,7 +4,7 @@ import { api } from '../api.js';
 import { rupiah, tgl } from '../format.js';
 import { useAuth } from '../auth.jsx';
 import { useToast, Alert, Icon, Pager, Shell } from '../ui.jsx';
-import { sorotSengketa, tandai } from '../demo/kait.js';
+import { sorotSengketa, tandai, tandaiKebutuhan } from '../demo/kait.js';
 
 const FILTER_AWAL = { jenisPajak: '', statusPrediksi: '', kelengkapan: '', tco: '', selesaiDari: '', selesaiSampai: '' };
 
@@ -41,8 +41,14 @@ export default function Daftar() {
   const jumlahFilter = Object.values(terapan).filter(Boolean).length;
 
   useEffect(() => {
+    const mulai = performance.now();
     const qs = new URLSearchParams(Object.entries(terapan).filter(([, v]) => v)).toString();
-    api(`/perkara${qs ? `?${qs}` : ''}`).then((data) => { setRows(data); setGalat(''); }).catch((e) => setGalat(e.message));
+    api(`/perkara${qs ? `?${qs}` : ''}`).then((data) => {
+      setRows(data);
+      setGalat('');
+      if (data.length) tandaiKebutuhan(['FR-1.1'], 'Daftar sengketa sesuai peran');
+      if (performance.now() - mulai <= 3000) tandaiKebutuhan(['NFR-2.1'], `Daftar ${Math.round(performance.now() - mulai)} ms`);
+    }).catch((e) => setGalat(e.message));
   }, [terapan]);
 
   async function pilih(id) {
@@ -50,6 +56,9 @@ export default function Daftar() {
       const data = await api(`/perkara/${id}/pilih`, { method: 'POST' });
       setModal(data);
       sorotSengketa(data.nomorSengketa);
+      const ids = ['FR-1.3'];
+      if (data.prediksi) ids.push('FR-1.4');
+      tandaiKebutuhan(ids, `Ringkasan ${data.nomorSengketa}`);
     } catch (error) {
       setGalat(error.message);
     }
@@ -82,7 +91,7 @@ export default function Daftar() {
       {galat ? <Alert jenis="d">{galat}</Alert> : null}
       <div className="box">
         <div className="bh">Filter Sengketa{jumlahFilter ? <span style={{ fontSize: 12 }}>{jumlahFilter} filter aktif</span> : null}</div>
-        <form className="bb filter" onSubmit={(e) => { e.preventDefault(); setTerapan(filter); }}>
+        <form className="bb filter" onSubmit={(e) => { e.preventDefault(); setTerapan(filter); tandaiKebutuhan(['FR-1.2'], 'Filter sengketa'); }}>
           <label className="f">Jenis pajak
             <select value={filter.jenisPajak} onChange={ubah('jenisPajak')}>
               <option value="">Semua</option><option>Gugatan</option><option>PPh Pasal 23</option><option>PPh Badan</option><option>Pabean</option>
@@ -121,7 +130,7 @@ export default function Daftar() {
             </div>
           ) : null}
           <div className="dtc"><span>Show <select defaultValue="10"><option>10</option><option>25</option></select> entries</span>
-            <span>Search: <input value={q} onChange={(e) => setQ(e.target.value)} /></span></div>
+            <span>Search: <input value={q} onChange={(e) => { setQ(e.target.value); if (e.target.value.trim()) tandaiKebutuhan(['FR-1.2'], 'Pencarian sengketa'); }} /></span></div>
           <div style={{ overflow: 'auto' }}>
             <table>
               <thead>

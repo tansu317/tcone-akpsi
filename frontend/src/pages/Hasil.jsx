@@ -4,6 +4,7 @@ import { api, unduhTeks } from '../api.js';
 import { koma, persen, rupiah, waktu } from '../format.js';
 import { useAuth } from '../auth.jsx';
 import { useToast, Alert, Disc, Donut, Icon, Shell, WARNA_AMAR } from '../ui.jsx';
+import { tandaiKebutuhan } from '../demo/kait.js';
 
 export default function Hasil() {
   const { id } = useParams();
@@ -15,7 +16,15 @@ export default function Hasil() {
   const hakim = user.peran === 'Hakim';
 
   useEffect(() => {
-    api(`/prediksi/${id}`).then(setData).catch((e) => setGalat(e.message));
+    api(`/prediksi/${id}`).then((data) => {
+      setData(data);
+      const ids = ['FR-2.3', 'FR-3.1'];
+      if (data.skorKeyakinan < 0.5) ids.push('FR-2.5');
+      if (data.versi > 1) ids.push('FR-2.6');
+      if (data.putusanSejenis?.length) ids.push('FR-4.1', 'FR-4.2');
+      if ((data.modelMl?.terpilih?.akurasi || 0) >= 0.7) ids.push('NFR-2.7');
+      tandaiKebutuhan(ids, 'Hasil prediksi tampil');
+    }).catch((e) => setGalat(e.message));
   }, [id]);
 
   if (galat) return <Shell crumb="Prediksi"><Alert jenis="d">{galat}</Alert></Shell>;

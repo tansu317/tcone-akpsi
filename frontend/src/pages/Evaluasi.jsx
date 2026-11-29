@@ -4,7 +4,7 @@ import { api } from '../api.js';
 import { persen, waktu } from '../format.js';
 import { useAuth } from '../auth.jsx';
 import { useToast, Disc, Donut, Icon, Shell } from '../ui.jsx';
-import { sorot, tandaiEvaluasi } from '../demo/kait.js';
+import { sorot, tandaiEvaluasi, tandaiKebutuhan } from '../demo/kait.js';
 
 const OPSI = [
   ['DITERIMA', 'Terima hasil prediksi', 'S1 – Hasil prediksi dapat diterima sebagai informasi pendukung.', 'p-g'],
@@ -31,6 +31,7 @@ export default function Evaluasi() {
     api(`/evaluasi/prediksi/${id}`).then(setRiwayat);
   }
   useEffect(muat, [id]);
+  useEffect(() => { tandaiKebutuhan(['FR-5.1'], 'Empat status evaluasi tampil'); }, []);
 
   async function simpan() {
     setGalat('');

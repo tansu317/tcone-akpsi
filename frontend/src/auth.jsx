@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import { api } from './api.js';
+import { tandaiKebutuhan } from './demo/kait.js';
 
 const AuthContext = createContext(null);
 
@@ -32,6 +33,7 @@ export function AuthProvider({ children }) {
       localStorage.setItem('siproperti_token', data.token);
       setUser(data.pengguna);
       setMeta(await api('/meta'));
+      tandaiKebutuhan(['FR-8.1', 'NFR-3.2'], `Masuk sebagai ${data.pengguna.peran}`);
       return data.pengguna;
     },
     keluar() {

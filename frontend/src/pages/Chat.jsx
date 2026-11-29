@@ -4,7 +4,7 @@ import { api } from '../api.js';
 import { persen } from '../format.js';
 import { useAuth } from '../auth.jsx';
 import { useToast, Alert, Disc, Shell } from '../ui.jsx';
-import { sorot, tandai, tandaiChat } from '../demo/kait.js';
+import { sorot, tandai, tandaiChat, tandaiKebutuhan } from '../demo/kait.js';
 
 const FB_AWAL = { jenis: '', rating: 0, kategori: [], penjelasan: '', err: '' };
 
@@ -31,7 +31,11 @@ export default function Chat() {
   useEffect(() => {
     let hidup = true;
     api('/chat/sesi', { method: 'POST', body: { prediksiId: id } })
-      .then((data) => { if (hidup) setSesi(data); })
+      .then((data) => {
+        if (!hidup) return;
+        setSesi(data);
+        if (data?.konteks) tandaiKebutuhan(['FR-6.1'], 'Konteks chat teranonimkan');
+      })
       .catch((e) => setGalat(e.message));
     return () => { hidup = false; };
   }, [id]);
@@ -40,12 +44,22 @@ export default function Chat() {
     event.preventDefault();
     setGalat('');
     try {
+      const mulai = performance.now();
       const data = await api(`/chat/sesi/${sesi.id}/pesan`, { method: 'POST', body: { jenis, isi } });
+      const ms = performance.now() - mulai;
       setSesi(data);
       setIsi('');
       const balasan = data.pesan?.at(-1);
+      const ids = [];
       if (balasan?.tanpaRujukan) sorot('US-07.5');
-      else tandaiChat(jenisList.findIndex((item) => item.jenis === jenis));
+      else {
+        tandaiChat(jenisList.findIndex((item) => item.jenis === jenis));
+        ids.push('FR-6.2');
+        if (balasan?.rujukan?.some((r) => r.terverifikasi)) ids.push('FR-6.3');
+      }
+      if (data.pesan?.filter((m) => m.peran === 'pengguna').length >= 2) ids.push('FR-6.4');
+      if (ms <= 45000) ids.push('NFR-2.4');
+      tandaiKebutuhan(ids, `Balasan chat ${Math.round(ms)} ms`);
     } catch (error) {
       setGalat(error.message);
     }
@@ -69,6 +83,7 @@ export default function Chat() {
     try {
       await api('/chat/feedback', { method: 'POST', body: { ...fb, prediksiId: id, percakapanId: sesi.id } });
       tandai(fb.jenis === 'Tidak Sesuai' ? 'US-08.2' : 'US-08.1', `Feedback ${fb.jenis}`);
+      if (fb.rating >= 1 && fb.rating <= 5) tandaiKebutuhan(['FR-6.6'], `Feedback rating ${fb.rating}`);
       setFb(null);
       toast('Feedback telah tersimpan dan dikaitkan dengan hasil prediksi serta percakapan ChatAI');
     } catch (error) {

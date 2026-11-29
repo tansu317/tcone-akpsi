@@ -3,7 +3,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { api } from '../api.js';
 import { useAuth } from '../auth.jsx';
 import { useToast, Disc, Shell } from '../ui.jsx';
-import { tandai } from '../demo/kait.js';
+import { tandai, tandaiKebutuhan } from '../demo/kait.js';
 
 const OPSI = [
   ['SETUJU', 'Setuju dengan hasil analisis', 'S-1 – Analisis relevan dan sesuai dengan perkara.'],
@@ -34,6 +34,7 @@ export default function EvaluasiAnalisis() {
       });
       tersimpan.current = true;
       tandai(status === 'TIDAK SETUJU' ? 'US-06.2' : 'US-06.1', `Evaluasi analisis ${status}`);
+      tandaiKebutuhan(['FR-5.3'], 'Nilai komponen analisis tersimpan');
       toast('Evaluasi hasil analisis tersimpan');
       navigate(`/evaluasi/${id}`);
     } catch (error) {

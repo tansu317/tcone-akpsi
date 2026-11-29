@@ -3,7 +3,7 @@ import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { api } from '../api.js';
 import { koma } from '../format.js';
 import { Alert, Disc, Icon, Shell } from '../ui.jsx';
-import { tandai, tandaiBandingKosong } from '../demo/kait.js';
+import { tandai, tandaiBandingKosong, tandaiKebutuhan } from '../demo/kait.js';
 
 export default function Banding() {
   const { id } = useParams();
@@ -11,9 +11,13 @@ export default function Banding() {
   const { state } = useLocation();
   const [data, setData] = useState(null);
   useEffect(() => {
+    const mulai = performance.now();
     api(`/prediksi/${id}`).then((hasil) => {
       setData(hasil);
+      const ms = performance.now() - mulai;
       if (!hasil.putusanSejenis?.length) tandaiBandingKosong(hasil.perkara?.nomorSengketa);
+      else tandaiKebutuhan(['FR-4.1', 'FR-4.2'], 'Daftar putusan sejenis');
+      if (ms <= 10000) tandaiKebutuhan(['NFR-2.3'], `Putusan sejenis ${Math.round(ms)} ms`);
     });
   }, [id]);
   useEffect(() => { if (state?.galat) tandai('US-04.3', state.galat); }, [state?.galat]);

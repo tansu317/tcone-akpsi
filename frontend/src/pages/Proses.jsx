@@ -19,9 +19,10 @@ export default function Proses() {
       if (!state?.kunci) navigate('/penyelesaian', { replace: true });
       return undefined;
     }
-    let indeks = 0;
+        let indeks = 0;
     let respon = null;
     let selesai = false;
+    const mulai = performance.now();
     const timer = setInterval(() => {
       if (selesai) return;
       const batas = respon ? (respon.berhasil ? langkah.length : respon.langkahGagal) : langkah.length;
@@ -29,7 +30,7 @@ export default function Proses() {
       if (respon && indeks >= batas) {
         selesai = true;
         clearInterval(timer);
-        tandaiPrediksi(state.nomor, respon.berhasil ? 'Prediksi tersimpan' : (respon.pesan || 'Generate berhenti'));
+        tandaiPrediksi(state.nomor, respon.berhasil ? 'Prediksi tersimpan' : (respon.pesan || 'Generate berhenti'), { ms: performance.now() - mulai });
         if (respon.berhasil) navigate(`/prediksi/${respon.prediksiId}`, { replace: true });
         else setHasil(respon);
         return;

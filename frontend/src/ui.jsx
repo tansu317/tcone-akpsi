@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { api } from './api.js';
 import { useAuth } from './auth.jsx';
 import Rail from './demo/Rail.jsx';
+import { tandaiKebutuhan } from './demo/kait.js';
 
 const ToastContext = createContext(() => {});
 export function useToast() { return useContext(ToastContext); }
@@ -155,6 +156,7 @@ export function Shell({ crumb, children }) {
 }
 
 export function Disc() {
+  useEffect(() => { tandaiKebutuhan(['NFR-4.1'], 'Pernyataan tidak mengikat tampil'); }, []);
   return <div className="disc">Hasil prediksi, analisis, dan reasoning merupakan alat bantu yang tidak mengikat. Keputusan tetap berada pada Majelis Hakim (Pasal 78 UU No. 14 Tahun 2002).</div>;
 }
 

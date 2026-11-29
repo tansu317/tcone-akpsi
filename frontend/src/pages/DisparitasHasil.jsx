@@ -1,15 +1,21 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { api } from '../api.js';
 import { koma } from '../format.js';
 import { useToast, Alert, Shell } from '../ui.jsx';
-import { sorot, tandai } from '../demo/kait.js';
+import { sorot, tandai, tandaiKebutuhan } from '../demo/kait.js';
 
 export default function DisparitasHasil() {
   const { state } = useLocation();
   const navigate = useNavigate();
   const toast = useToast();
   const awal = state?.hasil;
+  useEffect(() => {
+    if (!awal || awal.mode === 'berhenti') return;
+    const ids = ['FR-7.2', 'FR-7.3', 'FR-7.4'];
+    if (awal.ms != null && awal.ms <= 60000) ids.push('NFR-2.5');
+    tandaiKebutuhan(ids, awal.ms == null ? 'Hasil deteksi disparitas' : `Deteksi ${Math.round(awal.ms)} ms`);
+  }, [awal]);
   const [simpan, setSimpan] = useState(null);
   const [gagal, setGagal] = useState('');
   if (!awal) return <Navigate to="/disparitas" replace />;
