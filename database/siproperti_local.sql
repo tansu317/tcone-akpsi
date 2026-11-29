@@ -599,20 +599,26 @@ INSERT INTO perkara (
   status_siproperti, tampil_penyelesaian, tampil_disparitas, dapat_dipilih, tersedia_di_tco,
   kelengkapan, profil_kemiripan, amar_draf, jumlah_putusan_sejenis, flag_deteksi, sisa_simulasi_gagal_simpan
 ) VALUES
-  ('11111111-0000-4000-8000-000000000001', '000412162025', 'PT Sinar Kencana Logistik', 'PPN', 'Gugatan atas pelaksanaan Surat Paksa', 1284500000, '2024', DATE '2025-03-11', DATE '2025-08-14', '11111111-0000-4000-8000-0000000000b1', '11111111-0000-4000-8000-0000000000a1', '11111111-0000-4000-8000-0000000000a2', 'Hakim P1', 'Belum Diprediksi', true, true, true, true, 'lengkap', 'penuh', 'Mengabulkan Seluruhnya', 37, 'hitung', 0),
-  ('11111111-0000-4000-8000-000000000002', '000437162025', 'CV Mitra Agro Lestari', 'PPN', 'Gugatan atas penolakan pengurangan sanksi administrasi (Pasal 36 KUP)', 642180000, 'Desember 2021', DATE '2025-03-19', DATE '2025-08-21', '11111111-0000-4000-8000-0000000000b1', '11111111-0000-4000-8000-0000000000a1', '11111111-0000-4000-8000-0000000000a2', 'Hakim P1', 'Telah Diprediksi', true, true, true, true, 'lengkap', 'penuh', 'Menolak', 42, 'hitung', 0),
+  ('11111111-0000-4000-8000-000000000001', '000412162025', 'PT Sinar Kencana Logistik', 'Gugatan', 'Gugatan atas pelaksanaan Surat Paksa', 1284500000, '2024', DATE '2025-03-11', DATE '2025-08-14', '11111111-0000-4000-8000-0000000000b1', '11111111-0000-4000-8000-0000000000a1', '11111111-0000-4000-8000-0000000000a2', 'Hakim P1', 'Belum Diprediksi', true, true, true, true, 'lengkap', 'penuh', 'Mengabulkan Seluruhnya', 37, 'hitung', 0),
+  ('11111111-0000-4000-8000-000000000002', '000437162025', 'CV Mitra Agro Lestari', 'Gugatan', 'Gugatan atas penolakan pengurangan sanksi administrasi (Pasal 36 KUP)', 642180000, 'Desember 2021', DATE '2025-03-19', DATE '2025-08-21', '11111111-0000-4000-8000-0000000000b1', '11111111-0000-4000-8000-0000000000a1', '11111111-0000-4000-8000-0000000000a2', 'Hakim P1', 'Telah Diprediksi', true, true, true, true, 'lengkap', 'penuh', 'Menolak', 42, 'hitung', 0),
   ('11111111-0000-4000-8000-000000000003', '000451162025', 'PT Arunika Tekstil', 'Pabean', 'Gugatan atas Surat Penetapan Tarif dan/atau Nilai Pabean', 318900000, '2024', DATE '2025-04-02', DATE '2025-08-28', '11111111-0000-4000-8000-0000000000b1', '11111111-0000-4000-8000-0000000000a1', '11111111-0000-4000-8000-0000000000a2', 'Hakim P1', 'Belum Diprediksi', true, false, true, true, 'tidak_lengkap', 'penuh', NULL, NULL, NULL, 0),
   ('11111111-0000-4000-8000-000000000004', '000468162025', 'PT Bahari Sentosa Marine', 'PPh Pasal 23', 'Gugatan atas pelaksanaan penyitaan', 915000000, '2024', DATE '2025-04-15', DATE '2025-09-02', '11111111-0000-4000-8000-0000000000b1', '11111111-0000-4000-8000-0000000000a1', '11111111-0000-4000-8000-0000000000a2', 'Hakim P1', 'Belum Diprediksi', true, false, true, true, 'lengkap', 'terbatas', NULL, NULL, NULL, 0),
   ('11111111-0000-4000-8000-000000000005', '000489162025', 'PT Kalimaya Perkebunan', 'PPh Badan', 'Gugatan atas pengumuman lelang barang sitaan', 205740000, '2024', DATE '2025-05-06', DATE '2025-09-04', '11111111-0000-4000-8000-0000000000b1', '11111111-0000-4000-8000-0000000000a1', '11111111-0000-4000-8000-0000000000a2', 'Hakim P1', 'Belum Diprediksi', true, false, true, true, 'lengkap', 'tidak_ada', NULL, NULL, NULL, 0),
-  ('11111111-0000-4000-8000-000000000006', '000502162025', 'PT Nusantara Digital Niaga', 'PPN', 'Gugatan atas Surat Teguran', 477300000, '2024', DATE '2025-05-14', DATE '2025-09-09', '11111111-0000-4000-8000-0000000000b1', '11111111-0000-4000-8000-0000000000a1', '11111111-0000-4000-8000-0000000000a2', 'Hakim P1', 'Belum Diprediksi', true, false, true, false, 'lengkap', 'penuh', NULL, NULL, NULL, 0),
+  ('11111111-0000-4000-8000-000000000006', '000502162025', 'PT Nusantara Digital Niaga', 'Gugatan', 'Gugatan atas Surat Teguran', 477300000, '2024', DATE '2025-05-14', DATE '2025-09-09', '11111111-0000-4000-8000-0000000000b1', '11111111-0000-4000-8000-0000000000a1', '11111111-0000-4000-8000-0000000000a2', 'Hakim P1', 'Belum Diprediksi', true, false, true, false, 'lengkap', 'penuh', NULL, NULL, NULL, 0),
   ('11111111-0000-4000-8000-000000000007', '000517162025', 'PT Lintas Samudra Cargo', 'Pabean', 'Gugatan atas Keputusan pembetulan', 733120000, '2024', DATE '2025-05-20', DATE '2025-09-11', '11111111-0000-4000-8000-0000000000b1', '11111111-0000-4000-8000-0000000000a1', '11111111-0000-4000-8000-0000000000a2', 'Hakim P1', 'Belum Diprediksi', true, false, false, false, 'lengkap', 'penuh', NULL, NULL, NULL, 0),
   ('11111111-0000-4000-8000-000000000008', '000533162025', 'PT Graha Mandiri Konstruksi', 'PPh Pasal 23', 'Gugatan atas pelaksanaan Surat Paksa', 1022640000, '2024', DATE '2025-05-27', DATE '2025-09-16', '11111111-0000-4000-8000-0000000000b1', '11111111-0000-4000-8000-0000000000a1', '11111111-0000-4000-8000-0000000000a2', 'Hakim P1', 'Belum Diprediksi', true, false, true, true, 'lengkap', 'penuh', NULL, NULL, NULL, 0),
-  ('11111111-0000-4000-8000-000000000009', '000548162025', 'CV Surya Pratama Elektrik', 'PPN', 'Gugatan atas penolakan penghapusan sanksi', 158900000, '2024', DATE '2025-06-03', DATE '2025-09-18', '11111111-0000-4000-8000-0000000000b1', '11111111-0000-4000-8000-0000000000a1', '11111111-0000-4000-8000-0000000000a2', 'Hakim P1', 'Belum Diprediksi', true, false, true, true, 'lengkap', 'penuh', NULL, NULL, NULL, 0),
+  ('11111111-0000-4000-8000-000000000009', '000548162025', 'CV Surya Pratama Elektrik', 'Gugatan', 'Gugatan atas penolakan penghapusan sanksi', 158900000, '2024', DATE '2025-06-03', DATE '2025-09-18', '11111111-0000-4000-8000-0000000000b1', '11111111-0000-4000-8000-0000000000a1', '11111111-0000-4000-8000-0000000000a2', 'Hakim P1', 'Belum Diprediksi', true, false, true, true, 'lengkap', 'penuh', NULL, NULL, NULL, 0),
   ('11111111-0000-4000-8000-000000000010', '000561162025', 'PT Andalas Prima Sawit', 'Pabean', 'Gugatan atas penetapan kembali tarif', 690450000, '2024', DATE '2025-06-10', DATE '2025-09-23', '11111111-0000-4000-8000-0000000000b1', '11111111-0000-4000-8000-0000000000a1', '11111111-0000-4000-8000-0000000000a2', 'Hakim P1', 'Belum Diprediksi', true, false, true, true, 'lengkap', 'penuh', NULL, NULL, NULL, 0),
   ('11111111-0000-4000-8000-000000000011', '000389152025', 'PT Cakra Buana Energi', 'Pabean', 'Gugatan atas penetapan nilai pabean', 450000000, '2024', DATE '2025-02-12', DATE '2025-07-20', '11111111-0000-4000-8000-0000000000b2', '11111111-0000-4000-8000-0000000000a1', '11111111-0000-4000-8000-0000000000a2', 'Hakim P1', 'Belum Diprediksi', false, true, false, true, 'lengkap', 'tidak_ada', NULL, 0, 'putusan_tidak_tersedia', 0),
   ('11111111-0000-4000-8000-000000000012', '000377152025', 'PT Delta Mas Retailindo', 'PPh Pasal 23', 'Gugatan atas pelaksanaan surat paksa', 275000000, '2024', DATE '2025-02-03', DATE '2025-07-11', '11111111-0000-4000-8000-0000000000b3', '11111111-0000-4000-8000-0000000000a1', '11111111-0000-4000-8000-0000000000a2', 'Hakim P1', 'Belum Diprediksi', false, true, false, true, 'lengkap', 'tidak_ada', 'Mengabulkan Sebagian', 0, 'pembanding_tidak_tersedia', 0),
-  ('11111111-0000-4000-8000-000000000013', '000365152025', 'CV Tirta Kencana', 'PPN', 'Gugatan atas penolakan pengurangan sanksi', 98000000, '2024', DATE '2025-01-22', DATE '2025-07-02', '11111111-0000-4000-8000-0000000000b4', '11111111-0000-4000-8000-0000000000a1', '11111111-0000-4000-8000-0000000000a2', 'Hakim P1', 'Belum Diprediksi', false, true, false, true, 'lengkap', 'tidak_ada', 'Menolak', 3, 'tidak_mencukupi', 0),
-  ('11111111-0000-4000-8000-000000000014', '000351152025', 'PT Mega Samudera Lines', 'Pabean', 'Gugatan atas penetapan tarif', 860000000, '2024', DATE '2025-01-15', DATE '2025-06-28', '11111111-0000-4000-8000-0000000000b5', '11111111-0000-4000-8000-0000000000a1', '11111111-0000-4000-8000-0000000000a2', 'Hakim P1', 'Belum Diprediksi', false, true, false, true, 'lengkap', 'tidak_ada', 'Menolak', 29, 'hitung', 1);
+  ('11111111-0000-4000-8000-000000000013', '000365152025', 'CV Tirta Kencana', 'Gugatan', 'Gugatan atas penolakan pengurangan sanksi', 98000000, '2024', DATE '2025-01-22', DATE '2025-07-02', '11111111-0000-4000-8000-0000000000b4', '11111111-0000-4000-8000-0000000000a1', '11111111-0000-4000-8000-0000000000a2', 'Hakim P1', 'Belum Diprediksi', false, true, false, true, 'lengkap', 'tidak_ada', 'Menolak', 3, 'tidak_mencukupi', 0),
+  ('11111111-0000-4000-8000-000000000014', '000351152025', 'PT Mega Samudera Lines', 'Pabean', 'Gugatan atas penetapan tarif', 860000000, '2024', DATE '2025-01-15', DATE '2025-06-28', '11111111-0000-4000-8000-0000000000b5', '11111111-0000-4000-8000-0000000000a1', '11111111-0000-4000-8000-0000000000a2', 'Hakim P1', 'Belum Diprediksi', false, true, false, true, 'lengkap', 'tidak_ada', 'Menolak', 29, 'hitung', 1),
+  ('11111111-0000-4000-8000-000000000015', '000574162025', 'PT Nusantara Agro Mandiri', 'Gugatan', 'Gugatan atas pelaksanaan Surat Paksa', 845600000, '2024', DATE '2025-06-17', DATE '2025-09-25', '11111111-0000-4000-8000-0000000000b1', '11111111-0000-4000-8000-0000000000a1', '11111111-0000-4000-8000-0000000000a2', 'Hakim P1', 'Belum Diprediksi', true, false, true, true, 'lengkap', 'penuh', NULL, NULL, NULL, 0),
+  ('11111111-0000-4000-8000-000000000016', '000588162025', 'CV Bintang Timur Niaga', 'Gugatan', 'Gugatan atas penolakan pengurangan sanksi administrasi', 512300000, '2024', DATE '2025-06-24', DATE '2025-09-30', '11111111-0000-4000-8000-0000000000b1', '11111111-0000-4000-8000-0000000000a1', '11111111-0000-4000-8000-0000000000a2', 'Hakim P1', 'Belum Diprediksi', true, false, true, true, 'lengkap', 'penuh', NULL, NULL, NULL, 0),
+  ('11111111-0000-4000-8000-000000000017', '000602162025', 'PT Samudra Karya Logistik', 'Gugatan', 'Gugatan atas Surat Teguran', 276800000, '2024', DATE '2025-07-01', DATE '2025-10-02', '11111111-0000-4000-8000-0000000000b1', '11111111-0000-4000-8000-0000000000a1', '11111111-0000-4000-8000-0000000000a2', 'Hakim P1', 'Belum Diprediksi', true, false, true, true, 'lengkap', 'penuh', NULL, NULL, NULL, 0),
+  ('11111111-0000-4000-8000-000000000018', '000615162025', 'PT Harapan Baja Industri', 'Gugatan', 'Gugatan atas pelaksanaan Surat Paksa', 1190500000, '2024', DATE '2025-07-08', DATE '2025-10-07', '11111111-0000-4000-8000-0000000000b1', '11111111-0000-4000-8000-0000000000a1', '11111111-0000-4000-8000-0000000000a2', 'Hakim P1', 'Belum Diprediksi', true, false, true, true, 'lengkap', 'penuh', NULL, NULL, NULL, 0),
+  ('11111111-0000-4000-8000-000000000019', '000629162025', 'CV Melati Pangan Sejahtera', 'Gugatan', 'Gugatan atas penolakan penghapusan sanksi', 194500000, '2024', DATE '2025-07-15', DATE '2025-10-09', '11111111-0000-4000-8000-0000000000b1', '11111111-0000-4000-8000-0000000000a1', '11111111-0000-4000-8000-0000000000a2', 'Hakim P1', 'Belum Diprediksi', true, false, true, true, 'lengkap', 'penuh', NULL, NULL, NULL, 0),
+  ('11111111-0000-4000-8000-000000000020', '000643162025', 'PT Citra Bumi Pertiwi', 'Gugatan', 'Gugatan atas Surat Teguran', 638900000, '2024', DATE '2025-07-22', DATE '2025-10-14', '11111111-0000-4000-8000-0000000000b1', '11111111-0000-4000-8000-0000000000a1', '11111111-0000-4000-8000-0000000000a2', 'Hakim P1', 'Belum Diprediksi', true, false, true, true, 'lengkap', 'penuh', NULL, NULL, NULL, 0);
 
 UPDATE perkara SET
   fakta = pokok_sengketa,
@@ -647,7 +653,13 @@ FROM (VALUES
   ('000389152025', 'SPTNP-000981/KPU.02/2024', DATE '2024-12-02'),
   ('000377152025', 'SP-00177/WPJ.05/KP.0703/2024', DATE '2024-11-25'),
   ('000365152025', 'KEP-00620/WPJ.11/2024', DATE '2024-11-11'),
-  ('000351152025', 'SPTNP-000844/KPU.01/2024', DATE '2024-11-04')
+  ('000351152025', 'SPTNP-000844/KPU.01/2024', DATE '2024-11-04'),
+  ('000574162025', 'SP-00418/WPJ.04/KP.0303/2025', DATE '2025-05-06'),
+  ('000588162025', 'KEP-00802/WPJ.07/2025', DATE '2025-05-13'),
+  ('000602162025', 'ST-01410/WPJ.06/KP.0103/2025', DATE '2025-05-20'),
+  ('000615162025', 'SP-00552/WPJ.09/KP.0503/2025', DATE '2025-05-27'),
+  ('000629162025', 'KEP-01044/WPJ.08/2025', DATE '2025-06-03'),
+  ('000643162025', 'ST-01577/WPJ.06/KP.0103/2025', DATE '2025-06-10')
 ) AS o(nomor_sengketa, nomor, tanggal)
 WHERE p.nomor_sengketa = o.nomor_sengketa;
 
@@ -657,7 +669,7 @@ UNION ALL
 SELECT id, 'Tergugat', t.nama, t.nama
 FROM perkara
 CROSS JOIN LATERAL (
-  SELECT CASE WHEN jenis_pajak = 'Pabean' THEN 'Direktur Jenderal Bea dan Cukai' ELSE 'Direktur Jenderal Pajak' END AS nama
+  SELECT CASE WHEN nomor_sengketa IN ('000451162025', '000517162025', '000561162025', '000389152025', '000351152025') THEN 'Direktur Jenderal Bea dan Cukai' ELSE 'Direktur Jenderal Pajak' END AS nama
 ) t;
 
 INSERT INTO dokumen_perkara (perkara_id, jenis_dokumen, urutan, tersedia)
@@ -739,13 +751,13 @@ UPDATE putusan SET dokumen_tersedia = false WHERE urutan = 5;
 -- Bobot amar per kategori objek gugatan berurutan sesuai kategori_amar.urutan dan berjumlah 100.
 INSERT INTO korpus_putusan (nomor_putusan, tahun, jenis_pajak, kategori_objek, pokok_sengketa, nilai_sengketa, amar)
 WITH kategori(urut, kode, pokok, bobot, pajak) AS (VALUES
-  (1, 'surat_paksa', 'Gugatan atas pelaksanaan Surat Paksa', ARRAY[8, 14, 52, 16, 6, 3, 1], ARRAY['PPN', 'PPh Pasal 23', 'PPh Badan']),
-  (2, 'penyitaan', 'Gugatan atas pelaksanaan penyitaan', ARRAY[12, 44, 26, 10, 5, 2, 1], ARRAY['PPh Pasal 23', 'PPh Badan', 'PPN']),
-  (3, 'lelang', 'Gugatan atas pengumuman lelang barang sitaan', ARRAY[6, 10, 24, 50, 6, 3, 1], ARRAY['PPh Badan', 'PPN', 'PPh Pasal 23']),
-  (4, 'teguran', 'Gugatan atas Surat Teguran', ARRAY[4, 8, 22, 58, 4, 3, 1], ARRAY['PPN', 'PPh Badan', 'PPh Pasal 23']),
-  (5, 'sanksi', 'Gugatan atas penolakan pengurangan atau penghapusan sanksi administrasi', ARRAY[14, 50, 22, 7, 3, 3, 1], ARRAY['PPN', 'PPN', 'PPh Badan']),
+  (1, 'surat_paksa', 'Gugatan atas pelaksanaan Surat Paksa', ARRAY[8, 14, 52, 16, 6, 3, 1], ARRAY['Gugatan', 'PPh Pasal 23', 'PPh Badan']),
+  (2, 'penyitaan', 'Gugatan atas pelaksanaan penyitaan', ARRAY[12, 44, 26, 10, 5, 2, 1], ARRAY['PPh Pasal 23', 'PPh Badan', 'Gugatan']),
+  (3, 'lelang', 'Gugatan atas pengumuman lelang barang sitaan', ARRAY[6, 10, 24, 50, 6, 3, 1], ARRAY['PPh Badan', 'Gugatan', 'PPh Pasal 23']),
+  (4, 'teguran', 'Gugatan atas Surat Teguran', ARRAY[4, 8, 22, 58, 4, 3, 1], ARRAY['Gugatan', 'PPh Badan', 'PPh Pasal 23']),
+  (5, 'sanksi', 'Gugatan atas penolakan pengurangan atau penghapusan sanksi administrasi', ARRAY[14, 50, 22, 7, 3, 3, 1], ARRAY['Gugatan', 'Gugatan', 'PPh Badan']),
   (6, 'pabean', 'Gugatan atas penetapan tarif dan/atau nilai pabean', ARRAY[46, 18, 22, 7, 4, 2, 1], ARRAY['Pabean', 'Pabean', 'Pabean']),
-  (7, 'pembetulan', 'Gugatan atas keputusan pembetulan', ARRAY[18, 22, 20, 8, 28, 3, 1], ARRAY['PPN', 'Pabean', 'PPh Badan'])
+  (7, 'pembetulan', 'Gugatan atas keputusan pembetulan', ARRAY[18, 22, 20, 8, 28, 3, 1], ARRAY['Gugatan', 'Pabean', 'PPh Badan'])
 ),
 baris AS (
   SELECT g, k.*,

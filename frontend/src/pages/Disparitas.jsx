@@ -50,7 +50,7 @@ export default function Disparitas() {
         <div className="bb" style={{ display: 'flex', gap: 14, flexWrap: 'wrap', alignItems: 'flex-end' }}>
           <label className="f">Periode putusan sejenis dari<input type="month" value={String(param?.periodeDari || '').slice(0, 7)} onChange={(e) => setParam({ ...param, periodeDari: `${e.target.value}-01` })} /></label>
           <label className="f">sampai<input type="month" value={String(param?.periodeSampai || '').slice(0, 7)} onChange={(e) => setParam({ ...param, periodeSampai: `${e.target.value}-01` })} /></label>
-          <label className="f">Jenis pajak<select value={param?.jenisPajak || 'Semua'} onChange={(e) => setParam({ ...param, jenisPajak: e.target.value })}><option>Semua</option><option>PPN</option><option>Pabean</option><option>PPh Pasal 23</option><option>PPh Badan</option></select></label>
+          <label className="f">Jenis pajak<select value={param?.jenisPajak || 'Semua'} onChange={(e) => setParam({ ...param, jenisPajak: e.target.value })}><option>Semua</option><option>Gugatan</option><option>Pabean</option><option>PPh Pasal 23</option><option>PPh Badan</option></select></label>
           <label className="f">Ambang batas indeks<input type="number" step="0.05" style={{ width: 110 }} value={param?.ambang ?? 0.6} onChange={(e) => setParam({ ...param, ambang: e.target.value })} /></label>
           <label className="f">Minimum putusan sejenis<input type="number" style={{ width: 90 }} value={param?.minimum ?? 10} onChange={(e) => setParam({ ...param, minimum: e.target.value })} /></label>
         </div>

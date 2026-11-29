@@ -85,7 +85,7 @@ export default function Daftar() {
         <form className="bb filter" onSubmit={(e) => { e.preventDefault(); setTerapan(filter); }}>
           <label className="f">Jenis pajak
             <select value={filter.jenisPajak} onChange={ubah('jenisPajak')}>
-              <option value="">Semua</option><option>PPN</option><option>PPh Pasal 23</option><option>PPh Badan</option><option>Pabean</option>
+              <option value="">Semua</option><option>Gugatan</option><option>PPh Pasal 23</option><option>PPh Badan</option><option>Pabean</option>
             </select>
           </label>
           <label className="f">Status prediksi

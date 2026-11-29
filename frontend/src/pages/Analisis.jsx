@@ -28,7 +28,7 @@ export default function Analisis() {
         <Alert jenis="d">{galat}</Alert>
         <div className="btns">
           <button className="btn bp" onClick={() => setPercobaan((n) => n + 1)}>Coba Lagi</button>
-          <button className="btn" onClick={() => navigate(`/prediksi/${id}`)}>Kembali ke Hasil Prediksi</button>
+          <button className="btn bp" onClick={() => navigate(`/prediksi/${id}`)}>Kembali ke Hasil Prediksi</button>
         </div>
       </> : !data ? <div className="small">Memuat analisis...</div> : <>
         <div className="g2">
@@ -78,7 +78,7 @@ export default function Analisis() {
         </div>
         <Kotak judul="Ringkasan Hasil Analisis"><p style={{ margin: 0 }}>{data.ringkasan}</p></Kotak>
         <div className="btns">
-          <button className="btn" onClick={() => navigate(`/prediksi/${id}`)}>Kembali ke Hasil Prediksi</button>
+          <button className="btn bp" onClick={() => navigate(`/prediksi/${id}`)}>Kembali ke Hasil Prediksi</button>
         </div>
       </>}
     </Shell>

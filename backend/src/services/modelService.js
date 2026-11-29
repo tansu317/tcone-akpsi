@@ -2,7 +2,7 @@ import { query } from '../db.js';
 import { latihModel, prediksiModel } from '../ml/unsupervised.js';
 
 export const KATEGORI_OBJEK = ['surat_paksa', 'penyitaan', 'lelang', 'teguran', 'sanksi', 'pabean', 'pembetulan'];
-const PAJAK = ['PPN', 'PPh', 'Pabean'];
+const PAJAK = ['Gugatan', 'PPh', 'Pabean'];
 
 export function kategoriObjek(teks) {
   const t = String(teks || '').toLowerCase();
