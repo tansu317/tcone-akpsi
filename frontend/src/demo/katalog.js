@@ -43,7 +43,8 @@ export const USE_CASE = [
       { id: 'US-03.3', jenis: 'worst', alur: 'Alternate flow 4a', judul: 'Argumen tidak ditemukan', data: '000533162025', path: '/penyelesaian', langkah: 'Kotak argumen kosong/peringatan; kotak lain tetap tampil.' },
       { id: 'US-03.4', jenis: 'worst', alur: 'Alternate flow 5a', judul: 'Dasar hukum tidak ditemukan', data: '000548162025', path: '/penyelesaian', langkah: 'Kotak dasar hukum menampilkan kondisi tidak ditemukan.' },
       { id: 'US-03.5', jenis: 'worst', alur: 'Alternate flow', judul: 'Putusan relevan tidak ditemukan', data: '000489162025', path: '/penyelesaian', langkah: 'Tidak ada putusan pembanding yang memenuhi ambang.' },
-      { id: 'US-03.6', jenis: 'alt', alur: 'Exception flow – coba lagi', judul: 'Analisis gagal sekali lalu berhasil', data: '000412162025', path: '/penyelesaian', langkah: 'Percobaan pertama gagal. Klik Coba Lagi hingga berhasil.' },
+      // { id: 'US-03.6', jenis: 'alt', alur: 'Exception flow – coba lagi', judul: 'Analisis gagal sekali lalu berhasil', data: '000412162025', path: '/penyelesaian', langkah: 'Percobaan pertama gagal. Klik Coba Lagi hingga berhasil.' },
+      { id: 'US-03.6', jenis: 'alt', alur: 'Exception flow – coba lagi', judul: 'Hasil Analisis gagal ditampilkan', data: '000412162025', path: '/penyelesaian', langkah: 'Percobaan pertama gagal. Klik Coba Lagi hingga berhasil.' },
     ],
   },
   {
@@ -68,7 +69,8 @@ export const USE_CASE = [
     skenario: [
       { id: 'US-05.1', jenis: 'best', alur: 'Normal flow', judul: 'Terima prediksi', data: 'DITERIMA', path: '/penyelesaian', langkah: 'Buka evaluasi prediksi aktif, pilih Terima, simpan.' },
       { id: 'US-05.2', jenis: 'alt', alur: 'Alternate flow', judul: 'Koreksi dengan keterangan wajib', data: 'DIKOREKSI', path: '/penyelesaian', langkah: 'Pilih Koreksi tanpa teks ditolak; isi koreksi lalu simpan.' },
-      { id: 'US-05.3', jenis: 'worst', alur: 'Alternate flow', judul: 'Tolak tanpa alasan ditolak', data: 'DITOLAK', path: '/penyelesaian', langkah: 'Tolak tanpa alasan ditolak sistem; isi alasan lalu simpan.' },
+      // { id: 'US-05.3', jenis: 'worst', alur: 'Alternate flow', judul: 'Tolak tanpa alasan ditolak', data: 'DITOLAK', path: '/penyelesaian', langkah: 'Tolak tanpa alasan ditolak sistem; isi alasan lalu simpan.' },
+      { id: 'US-05.3', jenis: 'worst', alur: 'Alternate flow', judul: 'Tolak dengan alasan ditolak', data: 'DITOLAK', path: '/penyelesaian', langkah: 'Tolak tanpa alasan ditolak sistem; isi alasan lalu simpan.' },
       { id: 'US-05.4', jenis: 'alt', alur: 'Normal flow', judul: 'Tandai untuk ditinjau', data: 'DITANDAI', path: '/penyelesaian', langkah: 'Pilih Tandai. Keterangan boleh kosong.' },
     ],
   },
@@ -81,8 +83,8 @@ export const USE_CASE = [
     skenario: [
       { id: 'US-06.1', jenis: 'best', alur: 'Normal flow', judul: 'Setuju dengan nilai lengkap', data: 'SETUJU 1–5', path: '/penyelesaian', langkah: 'Isi lima komponen 1–5, pilih Setuju, simpan.' },
       { id: 'US-06.2', jenis: 'alt', alur: 'Alternate flow', judul: 'Tidak setuju, alasan wajib', data: 'TIDAK SETUJU', path: '/penyelesaian', langkah: 'Tanpa alasan ditolak; isi alasan lalu simpan.' },
-      { id: 'US-06.3', jenis: 'alt', alur: 'Alternate flow', judul: 'Kembali tanpa menyimpan', data: 'batal', path: '/penyelesaian', langkah: 'Tinggalkan halaman tanpa menyimpan evaluasi.' },
-      { id: 'US-06.4', jenis: 'worst', alur: 'Exception flow', judul: 'Simpan saat nilai belum lengkap', data: 'komponen 0', path: '/penyelesaian', langkah: 'Sistem menolak dan menyebut jumlah komponen kosong.' },
+      // { id: 'US-06.3', jenis: 'alt', alur: 'Alternate flow', judul: 'Kembali tanpa menyimpan', data: 'batal', path: '/penyelesaian', langkah: 'Tinggalkan halaman tanpa menyimpan evaluasi.' },
+      // { id: 'US-06.4', jenis: 'worst', alur: 'Exception flow', judul: 'Simpan saat nilai belum lengkap', data: 'komponen 0', path: '/penyelesaian', langkah: 'Sistem menolak dan menyebut jumlah komponen kosong.' },
     ],
   },
   {

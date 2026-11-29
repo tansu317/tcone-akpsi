@@ -52,7 +52,7 @@ router.get('/putusan/:id/unduh', peran('Panitera', 'Hakim'), async (req, res) =>
     '',
     `MENGADILI. ${rows[0].amar_teks}`,
     '',
-    'Dokumen contoh fiktif untuk lingkungan lokal SIPROPERTI.',
+    'Dokumen contoh fiktif untuk lingkungan lokal Tax Court One.',
   ].join('\n');
   const nama = rows[0].nomor_putusan.split(' ')[0].replace(/[^\w.-]/g, '_');
   res.setHeader('Content-Disposition', `attachment; filename="${nama}.txt"`);

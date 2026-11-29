@@ -20,7 +20,7 @@ app.get('/api/kesehatan', async (_req, res) => {
 
 app.get('/api/docs.json', (_req, res) => res.json(spesifikasi));
 app.use('/api/docs', swaggerUi.serve, swaggerUi.setup(spesifikasi, {
-  customSiteTitle: 'SIPROPERTI API',
+  customSiteTitle: 'Tax Court One API',
   swaggerOptions: { persistAuthorization: true },
 }));
 
