@@ -12,6 +12,7 @@ import {
   validasiEvaluasiPrediksi,
   validasiFeedback,
   verifikasiRujukan,
+  padankanRujukan,
 } from '../src/domain.js';
 import { uuid } from '../src/lib/errors.js';
 
@@ -252,6 +253,15 @@ describe('verifikasi rujukan', () => {
     assert.equal(hasil.rujukan[0].labelStatus, 'Terverifikasi');
     assert.equal(hasil.rujukan[0].terverifikasi, true);
     assert.equal(hasil.jawaban, 'Putusan didukung Pasal 36.');
+  });
+
+  it('WB-VR-05 hanya label yang disebut jawaban yang dipasangkan', () => {
+    const hasil = padankanRujukan(
+      'Dasarnya UU KUP Pasal 36 ayat (1) huruf a.',
+      ['PUT-999'],
+      ['UU KUP Pasal 36 ayat (1) huruf a', 'PUT-012345.16/2023/PP/M.IVB'],
+    );
+    assert.deepEqual(hasil, ['UU KUP Pasal 36 ayat (1) huruf a']);
   });
 });
 

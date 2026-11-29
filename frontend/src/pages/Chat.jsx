@@ -98,7 +98,7 @@ export default function Chat() {
       <Disc />
       {galat ? <Alert jenis="d">{galat}</Alert> : null}
       {sesi ? <div className="g21">
-        <div className="box"><div className="bh">ChatAI – Sesi {sesi.kode}<span style={{ fontSize: 12 }}>LLM on-premise (simulasi lokal)</span></div>
+        <div className="box"><div className="bh">ChatAI – Sesi {sesi.kode}<span style={{ fontSize: 12 }}>{sesi.konteks.mesin === 'templat' ? 'Templat lokal — Granite tidak terjangkau' : `Granite on-premise · ${sesi.konteks.model || 'granite3.3:2b'}`}</span></div>
           <div className="bb" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
             <div className="qt">{jenisList.map((item, i) => (
               <button key={item.jenis} className={jenis === item.jenis ? 'on' : ''} onClick={() => { setJenis(item.jenis); setIsi(item.contoh); }}>S-{i + 1} {item.jenis}</button>
@@ -140,7 +140,7 @@ export default function Chat() {
             <dt>Faktor dominan</dt><dd>{sesi.konteks.faktorDominan || 0} faktor</dd>
             <dt>Putusan sejenis</dt><dd>{sesi.konteks.putusanSejenis >= 3 ? 'Top-3' : sesi.konteks.putusanSejenis ? `${sesi.konteks.putusanSejenis} putusan` : 'Tidak ada'}</dd>
           </dl>
-          <div className="small" style={{ marginTop: 8 }}>Rujukan diverifikasi terhadap korpus putusan dan basis peraturan pada basis data lokal.</div>
+          <div className="small" style={{ marginTop: 8 }}>Granite hanya menerima konteks teranonimkan dan cuplikan korpus lokal. Rujukan yang tidak ada di korpus tidak ditampilkan.</div>
         </div></div>
       </div> : <div className="small">Membuka sesi...</div>}
       {fb ? (

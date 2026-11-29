@@ -1,7 +1,8 @@
 import { query } from '../db.js';
 import { catat } from '../lib/audit.js';
-import { anonimkanKonteks, sesiMenerimaPesan, validasiFeedback, verifikasiRujukan } from '../domain.js';
+import { anonimkanKonteks, padankanRujukan, sesiMenerimaPesan, validasiFeedback, verifikasiRujukan } from '../domain.js';
 import { angka, bad } from '../lib/errors.js';
+import { GRANITE_MODEL, jawabGranite } from './graniteService.js';
 
 const TANPA_RUJUKAN = /cuaca|olahraga|resep/i;
 
@@ -109,6 +110,52 @@ export async function ambilSesi(id) {
   };
 }
 
+const PESAN_TANPA_SUMBER = 'Informasi yang mendukung jawaban tidak tersedia pada dokumen perkara, korpus putusan, maupun basis peraturan. Sistem tidak menampilkan jawaban yang tidak didukung sumber.';
+
+async function sumberPerkara(prediksiId) {
+  const [hukum, putusan, faktor] = await Promise.all([
+    query(`SELECT judul AS label, isi AS teks FROM dasar_hukum ORDER BY judul`),
+    query(
+      `SELECT t.nomor_putusan AS label, left(t.pertimbangan, 500) AS teks
+       FROM kemiripan_putusan k
+       JOIN putusan t ON t.id = k.putusan_id
+       WHERE k.hasil_prediksi_id = $1
+       ORDER BY k.persentase DESC
+       LIMIT 5`,
+      [prediksiId],
+    ),
+    query(
+      `SELECT f.nama_faktor AS label, f.kontribusi::text AS teks
+       FROM faktor_dominan f
+       JOIN analisis_perkara a ON a.id = f.analisis_id
+       WHERE a.hasil_prediksi_id = $1
+       ORDER BY f.urutan`,
+      [prediksiId],
+    ),
+  ]);
+  return [
+    ...hukum.rows,
+    ...putusan.rows,
+    ...faktor.rows.map((baris) => ({ label: baris.label, teks: `Kontribusi terhadap prediksi: ${baris.teks}` })),
+  ];
+}
+
+function dariTemplat(pola) {
+  const rujukanMentah = pola.rujukan || [];
+  const hasil = verifikasiRujukan({
+    jawaban: pola.jawaban,
+    rujukan: rujukanMentah,
+    idDiKorpus: rujukanMentah.filter((item) => item.terverifikasi).map((item) => item.label),
+    teksSumber: pola.jawaban,
+  });
+  return {
+    mesin: 'templat',
+    tanpa: !hasil.tampilkanJawaban,
+    jawaban: hasil.tampilkanJawaban ? pola.jawaban : (hasil.pesan || PESAN_TANPA_SUMBER),
+    rujukan: hasil.tampilkanJawaban ? hasil.rujukan : [],
+  };
+}
+
 export async function kirimPesan(user, sesiId, jenis, isi) {
   const templat = await query(
     `SELECT jawaban, rujukan, pertanyaan_contoh FROM templat_chat WHERE jenis = $1`,
@@ -116,15 +163,25 @@ export async function kirimPesan(user, sesiId, jenis, isi) {
   );
   if (!templat.rows[0]) throw bad('Jenis pertanyaan tidak dikenal.');
   const sesi = await query(
-    `SELECT id, kode, status FROM percakapan_ai WHERE id = $1 AND pengguna_id = $2`,
+    `SELECT c.id, c.kode, c.status, c.hasil_prediksi_id, c.konteks_anonim, p.nama_pemohon
+     FROM percakapan_ai c
+     JOIN hasil_prediksi hp ON hp.id = c.hasil_prediksi_id
+     JOIN perkara p ON p.id = hp.perkara_id
+     WHERE c.id = $1 AND c.pengguna_id = $2`,
     [sesiId, user.id],
   );
   if (!sesi.rows[0]) throw bad('Sesi ChatAI tidak ditemukan.', 404);
   const sesiTutup = sesiMenerimaPesan(sesi.rows[0].status);
   if (sesiTutup) throw bad(sesiTutup);
   const pola = templat.rows[0];
+  const baris = sesi.rows[0];
 
-  const pertanyaan = (isi || '').trim() || pola.pertanyaan_contoh;
+  const pertanyaanMentah = (isi || '').trim() || pola.pertanyaan_contoh;
+  const pertanyaan = anonimkanKonteks(pertanyaanMentah, [baris.nama_pemohon]);
+  const riwayat = await query(
+    `SELECT peran, isi FROM pesan_ai WHERE percakapan_id = $1 ORDER BY urutan DESC LIMIT 6`,
+    [sesiId],
+  );
   const urutan = await query(
     `SELECT COALESCE(MAX(urutan), 0) + 1 AS n FROM pesan_ai WHERE percakapan_id = $1`,
     [sesiId],
@@ -136,37 +193,63 @@ export async function kirimPesan(user, sesiId, jenis, isi) {
     [sesiId, jenis, pertanyaan, n],
   );
 
-  const tanpaKata = TANPA_RUJUKAN.test(pertanyaan);
-  const rujukanMentah = tanpaKata ? [] : (pola.rujukan || []);
-  const idDiKorpus = rujukanMentah.filter((r) => r.terverifikasi).map((r) => r.label);
-  const hasilRujukan = verifikasiRujukan({
-    jawaban: pola.jawaban,
-    rujukan: rujukanMentah,
-    idDiKorpus,
-    teksSumber: pola.jawaban,
-  });
-  const tanpa = tanpaKata || !hasilRujukan.tampilkanJawaban;
-  const jawaban = tanpa
-    ? (hasilRujukan.pesan
-      || 'Informasi yang mendukung jawaban tidak tersedia pada dokumen perkara, korpus putusan, maupun basis peraturan. Sistem tidak menampilkan jawaban yang tidak didukung sumber.')
-    : pola.jawaban;
+  let balasan;
+  if (TANPA_RUJUKAN.test(pertanyaanMentah)) {
+    balasan = { mesin: 'granite', tanpa: true, jawaban: PESAN_TANPA_SUMBER, rujukan: [] };
+  } else {
+    const sumber = await sumberPerkara(baris.hasil_prediksi_id);
+    const labelKorpus = sumber.map((item) => item.label);
+    const hasil = await jawabGranite({
+      jenis,
+      pertanyaan,
+      konteks: baris.konteks_anonim,
+      riwayat: riwayat.rows.reverse().map((pesan) => ({
+        role: pesan.peran === 'pengguna' ? 'user' : 'assistant',
+        content: pesan.isi,
+      })),
+      sumber,
+    }).catch(() => null);
+    const cocok = hasil ? padankanRujukan(hasil.jawaban, hasil.rujukan, labelKorpus) : [];
+    const periksa = hasil ? verifikasiRujukan({
+      jawaban: hasil.jawaban,
+      rujukan: cocok.map((label) => ({ label })),
+      idDiKorpus: labelKorpus,
+      teksSumber: sumber.map((item) => `${item.label}\n${item.teks}`).join('\n'),
+    }) : null;
+    if (periksa?.tampilkanJawaban && hasil.jawaban) {
+      balasan = { mesin: 'granite', tanpa: false, jawaban: periksa.jawaban, rujukan: periksa.rujukan };
+    } else if (hasil) {
+      balasan = {
+        mesin: 'granite',
+        tanpa: true,
+        jawaban: periksa?.pesan || PESAN_TANPA_SUMBER,
+        rujukan: [],
+      };
+    } else {
+      balasan = dariTemplat(pola);
+    }
+  }
+
   n += 1;
   const asisten = await query(
     `INSERT INTO pesan_ai (percakapan_id, peran, jenis_pertanyaan, isi, tanpa_rujukan, urutan)
      VALUES ($1, 'asisten', $2, $3, $4, $5) RETURNING id`,
-    [sesiId, jenis, jawaban, tanpa, n],
+    [sesiId, jenis, balasan.jawaban, balasan.tanpa, n],
   );
-  if (!tanpa) {
-    const rujukan = hasilRujukan.rujukan || [];
-    for (let i = 0; i < rujukan.length; i += 1) {
-      await query(
-        `INSERT INTO referensi_sumber (pesan_id, label, terverifikasi, urutan)
-         VALUES ($1, $2, $3, $4)`,
-        [asisten.rows[0].id, rujukan[i].label, rujukan[i].terverifikasi, i + 1],
-      );
-    }
+  for (let i = 0; i < balasan.rujukan.length; i += 1) {
+    await query(
+      `INSERT INTO referensi_sumber (pesan_id, label, terverifikasi, urutan)
+       VALUES ($1, $2, $3, $4)`,
+      [asisten.rows[0].id, balasan.rujukan[i].label, balasan.rujukan[i].terverifikasi, i + 1],
+    );
   }
-  await catat(user, `Pertanyaan ChatAI (${jenis})`, sesi.rows[0].kode);
+  await query(
+    `UPDATE percakapan_ai
+     SET konteks_anonim = konteks_anonim || $2::jsonb
+     WHERE id = $1`,
+    [sesiId, JSON.stringify({ mesin: balasan.mesin, model: GRANITE_MODEL })],
+  );
+  await catat(user, `Pertanyaan ChatAI (${jenis})`, baris.kode);
   return ambilSesi(sesiId);
 }
 

@@ -167,6 +167,15 @@ export function verifikasiRujukan({ jawaban, rujukan = [], idDiKorpus = [], teks
   };
 }
 
+/** Label korpus yang benar-benar disebut jawaban atau daftar rujukan model. */
+export function padankanRujukan(jawaban, usulan, labelKorpus) {
+  const calon = `${jawaban || ''}\n${(Array.isArray(usulan) ? usulan : []).join('\n')}`.toLowerCase();
+  return (Array.isArray(labelKorpus) ? labelKorpus : []).filter((label) => {
+    const kunci = String(label || '').trim().toLowerCase();
+    return kunci.length > 0 && calon.includes(kunci);
+  });
+}
+
 /**
  * Model keputusan trigger append-only jejak audit (F12 / trg_audit_imut).
  * @param {'INSERT'|'UPDATE'|'DELETE'|string} operasi

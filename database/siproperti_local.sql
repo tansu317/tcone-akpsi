@@ -185,7 +185,7 @@ CREATE TABLE korpus_putusan (
 );
 
 -- -----------------------------------------------------------------------------
--- Templat mesin lokal (pengganti model GPU / LLM on-premise saat pengembangan)
+-- Templat cadangan ChatAI bila Granite on-premise (Ollama) tidak terjangkau.
 -- -----------------------------------------------------------------------------
 
 CREATE TABLE templat_argumen (
