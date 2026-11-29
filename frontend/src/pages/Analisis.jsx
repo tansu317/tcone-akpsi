@@ -76,7 +76,9 @@ export default function Analisis() {
           </Kotak>
         </div>
         <Kotak judul="Ringkasan Hasil Analisis"><p style={{ margin: 0 }}>{data.ringkasan}</p></Kotak>
-        <button className="btn bp" onClick={() => navigate(`/prediksi/${id}`)}>Kembali ke Hasil Prediksi</button>
+        <div className="btns">
+          <button className="btn" onClick={() => navigate(`/prediksi/${id}`)}>Kembali ke Hasil Prediksi</button>
+        </div>
       </>}
     </Shell>
   );

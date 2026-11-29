@@ -16,7 +16,7 @@ function path(ringkas, tag, extra = {}) {
 export const spesifikasi = {
   openapi: '3.0.3',
   info: {
-    title: 'SIPROPERTI API',
+    title: 'Tax Court One API',
     version: '1.0.0',
     description: 'API lokal Fitur Prediksi Putusan pada Tax Court One. Prediksi amar memakai tiga model unsupervised: K-Means, Gaussian Mixture Model, dan Agglomerative Clustering. Model dengan akurasi 5-fold tertinggi yang dipakai. Masuk lewat POST /api/auth/masuk, lalu kirim header Authorization: Bearer {token}.',
   },
