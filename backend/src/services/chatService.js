@@ -1,8 +1,7 @@
 import { query } from '../db.js';
 import { catat } from '../lib/audit.js';
-import { anonimkanKonteks, padankanRujukan, sesiMenerimaPesan, validasiFeedback, verifikasiRujukan } from '../domain.js';
+import { anonimkanKonteks, sesiMenerimaPesan, validasiFeedback, verifikasiRujukan } from '../domain.js';
 import { angka, bad } from '../lib/errors.js';
-import { GRANITE_MODEL, jawabGranite } from './graniteService.js';
 
 const TANPA_RUJUKAN = /cuaca|olahraga|resep/i;
 
@@ -112,34 +111,6 @@ export async function ambilSesi(id) {
 
 const PESAN_TANPA_SUMBER = 'Informasi yang mendukung jawaban tidak tersedia pada dokumen perkara, korpus putusan, maupun basis peraturan. Sistem tidak menampilkan jawaban yang tidak didukung sumber.';
 
-async function sumberPerkara(prediksiId) {
-  const [hukum, putusan, faktor] = await Promise.all([
-    query(`SELECT judul AS label, isi AS teks FROM dasar_hukum ORDER BY judul`),
-    query(
-      `SELECT t.nomor_putusan AS label, left(t.pertimbangan, 500) AS teks
-       FROM kemiripan_putusan k
-       JOIN putusan t ON t.id = k.putusan_id
-       WHERE k.hasil_prediksi_id = $1
-       ORDER BY k.persentase DESC
-       LIMIT 5`,
-      [prediksiId],
-    ),
-    query(
-      `SELECT f.nama_faktor AS label, f.kontribusi::text AS teks
-       FROM faktor_dominan f
-       JOIN analisis_perkara a ON a.id = f.analisis_id
-       WHERE a.hasil_prediksi_id = $1
-       ORDER BY f.urutan`,
-      [prediksiId],
-    ),
-  ]);
-  return [
-    ...hukum.rows,
-    ...putusan.rows,
-    ...faktor.rows.map((baris) => ({ label: baris.label, teks: `Kontribusi terhadap prediksi: ${baris.teks}` })),
-  ];
-}
-
 function dariTemplat(pola) {
   const rujukanMentah = pola.rujukan || [];
   const hasil = verifikasiRujukan({
@@ -178,10 +149,6 @@ export async function kirimPesan(user, sesiId, jenis, isi) {
 
   const pertanyaanMentah = (isi || '').trim() || pola.pertanyaan_contoh;
   const pertanyaan = anonimkanKonteks(pertanyaanMentah, [baris.nama_pemohon]);
-  const riwayat = await query(
-    `SELECT peran, isi FROM pesan_ai WHERE percakapan_id = $1 ORDER BY urutan DESC LIMIT 6`,
-    [sesiId],
-  );
   const urutan = await query(
     `SELECT COALESCE(MAX(urutan), 0) + 1 AS n FROM pesan_ai WHERE percakapan_id = $1`,
     [sesiId],
@@ -193,42 +160,9 @@ export async function kirimPesan(user, sesiId, jenis, isi) {
     [sesiId, jenis, pertanyaan, n],
   );
 
-  let balasan;
-  if (TANPA_RUJUKAN.test(pertanyaanMentah)) {
-    balasan = { mesin: 'granite', tanpa: true, jawaban: PESAN_TANPA_SUMBER, rujukan: [] };
-  } else {
-    const sumber = await sumberPerkara(baris.hasil_prediksi_id);
-    const labelKorpus = sumber.map((item) => item.label);
-    const hasil = await jawabGranite({
-      jenis,
-      pertanyaan,
-      konteks: baris.konteks_anonim,
-      riwayat: riwayat.rows.reverse().map((pesan) => ({
-        role: pesan.peran === 'pengguna' ? 'user' : 'assistant',
-        content: pesan.isi,
-      })),
-      sumber,
-    }).catch(() => null);
-    const cocok = hasil ? padankanRujukan(hasil.jawaban, hasil.rujukan, labelKorpus) : [];
-    const periksa = hasil ? verifikasiRujukan({
-      jawaban: hasil.jawaban,
-      rujukan: cocok.map((label) => ({ label })),
-      idDiKorpus: labelKorpus,
-      teksSumber: sumber.map((item) => `${item.label}\n${item.teks}`).join('\n'),
-    }) : null;
-    if (periksa?.tampilkanJawaban && hasil.jawaban) {
-      balasan = { mesin: 'granite', tanpa: false, jawaban: periksa.jawaban, rujukan: periksa.rujukan };
-    } else if (hasil) {
-      balasan = {
-        mesin: 'granite',
-        tanpa: true,
-        jawaban: periksa?.pesan || PESAN_TANPA_SUMBER,
-        rujukan: [],
-      };
-    } else {
-      balasan = dariTemplat(pola);
-    }
-  }
+  const balasan = TANPA_RUJUKAN.test(pertanyaanMentah)
+    ? { mesin: 'templat', tanpa: true, jawaban: PESAN_TANPA_SUMBER, rujukan: [] }
+    : dariTemplat(pola);
 
   n += 1;
   const asisten = await query(
@@ -247,7 +181,7 @@ export async function kirimPesan(user, sesiId, jenis, isi) {
     `UPDATE percakapan_ai
      SET konteks_anonim = konteks_anonim || $2::jsonb
      WHERE id = $1`,
-    [sesiId, JSON.stringify({ mesin: balasan.mesin, model: GRANITE_MODEL })],
+    [sesiId, JSON.stringify({ mesin: balasan.mesin })],
   );
   await catat(user, `Pertanyaan ChatAI (${jenis})`, baris.kode);
   return ambilSesi(sesiId);

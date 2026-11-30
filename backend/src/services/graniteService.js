@@ -1,4 +1,5 @@
-// Granite berjalan di mesin sendiri lewat Ollama. Tidak ada panggilan ke layanan model di luar localhost.
+// Ditangguhkan: ChatAI memakai templat lokal agar permintaan tidak menunggu Ollama.
+// Berkas ini tidak dipanggil dari alur chat. Aktifkan kembali hanya bila inferensi lokal siap.
 
 export const OLLAMA_URL = process.env.OLLAMA_URL || 'http://127.0.0.1:11434';
 export const GRANITE_MODEL = process.env.GRANITE_MODEL || 'granite3.3:2b';
