@@ -80,13 +80,13 @@ Semua use scenario pada `prototipe/SIPROPERTI_Alur_Real_Use_Case_Figma/2_Alur_pe
 | US-07.5 / US-07.6 Rujukan tidak ditemukan | Kirim pertanyaan berisi `cuaca`, `olahraga`, atau `resep`, lalu susun ulang atau Akhiri Percakapan |
 | US-08.1 / US-08.2 Feedback | Beri Feedback: Sesuai, atau Belum sesuai dengan kategori |
 | US-08.3 Feedback belum lengkap | Kirim Feedback tanpa rating |
-| US-09.1 Tidak ada indikasi | Deteksi 000412162025, lalu simpan sebagai riwayat |
-| US-09.2 Indikasi ditindaklanjuti | Deteksi 000437162025, simpan, lalu Pimpinan Validasi dan Simpan Tindak Lanjut |
-| US-09.3 Indikasi ditolak | Seperti US-09.2, lalu Pimpinan Tolak Temuan (Diabaikan) |
-| US-09.4 Putusan tidak tersedia | Deteksi 000389152025 |
-| US-09.5 Pembanding tidak tersedia | Deteksi 000377152025 |
-| US-09.6 Data tidak mencukupi | Deteksi 000365152025 |
-| US-09.7 Gagal disimpan | Deteksi 000351152025; simpan pertama gagal, Simpan Ulang berhasil |
+| US-09.1 Tidak terdapat indikasi disparitas | Deteksi 000412162025, lalu simpan sebagai riwayat |
+| US-09.2 Terdapat indikasi disparitas dan Pimpinan menindaklanjuti | Deteksi 000437162025, simpan, lalu Pimpinan Validasi dan Simpan Tindak Lanjut |
+| US-09.3 Terdapat indikasi disparitas tetapi Pimpinan menolak temuan | Seperti US-09.2, lalu Pimpinan Tolak Temuan (Diabaikan) |
+| US-09.4 Informasi putusan tidak tersedia | Deteksi 000389152025 |
+| US-09.5 Hasil perbandingan putusan tidak tersedia | Deteksi 000377152025 |
+| US-09.6 Informasi pendukung tidak mencukupi | Deteksi 000365152025 |
+| US-09.7 Hasil deteksi gagal disimpan | Deteksi 000351152025, lalu simpan. Penyimpanan ditolak dan laporan tidak dibuat |
 
 Pemicu skenario disimpan pada kolom `perkara.kondisi_analisis`, `putusan.dokumen_tersedia`, dan `putusan.ocr_berhasil`. Jalankan ulang `database/siproperti_local.sql` untuk mengembalikan data awal.
 

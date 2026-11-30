@@ -32,13 +32,12 @@ export default function DisparitasHasil() {
     const data = await api('/disparitas/simpan', { method: 'POST', body: { perkaraId: awal.perkaraId } });
     if (!data.tersimpan) {
       setGagal(data.pesan);
-      sorot('US-09.7');
+      tandai('US-09.7', 'Hasil deteksi gagal disimpan');
       return;
     }
     setGagal('');
     setSimpan(data.laporan);
-    if (gagal) tandai('US-09.7', 'Simpan ulang berhasil');
-    else if (!data.laporan.adaIndikasi) tandai('US-09.1', awal.nomorSengketa);
+    if (!data.laporan.adaIndikasi) tandai('US-09.1', awal.nomorSengketa);
     else sorot('US-09.2');
     toast(data.laporan.adaIndikasi ? 'Laporan disparitas tersimpan. Status Menunggu Peninjauan' : 'Hasil deteksi disimpan sebagai riwayat analisis');
   }
@@ -62,7 +61,7 @@ export default function DisparitasHasil() {
               {simpan ? <>
                 <span className="pill p-g">Tersimpan {simpan.kode}</span>
                 {simpan.adaIndikasi ? <button className="btn bp" onClick={() => navigate(`/laporan/${simpan.id}`)}>Buka Laporan Disparitas</button> : null}
-              </> : <button className="btn bp" onClick={simpanHasil}>{gagal ? 'Simpan Ulang' : 'Simpan Hasil Deteksi'}</button>}
+              </> : <button className="btn bp" onClick={simpanHasil}>Simpan Hasil Deteksi</button>}
               <button className="btn" onClick={() => navigate('/disparitas')}>Kembali</button>
             </div>
           </div>

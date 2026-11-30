@@ -91,7 +91,7 @@ export async function deteksi(user, perkaraId) {
     return berhenti('Informasi putusan tidak tersedia. Sistem tidak menemukan data putusan yang diperlukan untuk melakukan deteksi disparitas. Proses deteksi dihentikan.');
   }
   if (perkara.flag_deteksi === 'pembanding_tidak_tersedia') {
-    return berhenti('Data pembanding tidak tersedia. Hasil perbandingan atau data putusan sejenis belum tersedia. Pastikan data pembanding tersedia sebelum deteksi dapat dilakukan kembali.');
+    return berhenti('Hasil perbandingan putusan tidak tersedia. Sistem tidak menemukan hasil perbandingan putusan sejenis yang diperlukan untuk deteksi disparitas. Proses deteksi dihentikan.');
   }
   if (perkara.flag_deteksi === 'tidak_mencukupi' || total < param.minimum) {
     const n = perkara.jumlah_putusan_sejenis ?? total;
@@ -134,25 +134,18 @@ export async function simpanDeteksi(user, perkaraId) {
   const hasil = await deteksi(user, perkaraId);
   if (hasil.mode !== 'hasil') throw bad(hasil.pesan, 409);
 
+  const perkara = await query(`SELECT flag_deteksi FROM perkara WHERE id = $1`, [perkaraId]);
+  if (perkara.rows[0]?.flag_deteksi === 'tidak_dapat_disimpan') {
+    await catat(user, 'Gagal menyimpan hasil deteksi', hasil.nomorSengketa);
+    return {
+      tersimpan: false,
+      pesan: 'Hasil deteksi gagal disimpan. Laporan disparitas tidak dibuat. Proses penyimpanan dihentikan.',
+    };
+  }
+
   const client = await pool.connect();
   try {
     await client.query('BEGIN');
-    const terkunci = await client.query(
-      `SELECT sisa_simulasi_gagal_simpan FROM perkara WHERE id = $1 FOR UPDATE`,
-      [perkaraId],
-    );
-    if (terkunci.rows[0].sisa_simulasi_gagal_simpan > 0) {
-      await client.query(
-        `UPDATE perkara SET sisa_simulasi_gagal_simpan = sisa_simulasi_gagal_simpan - 1 WHERE id = $1`,
-        [perkaraId],
-      );
-      await client.query('COMMIT');
-      await catat(user, 'Gagal menyimpan hasil deteksi', hasil.nomorSengketa);
-      return {
-        tersimpan: false,
-        pesan: 'Hasil deteksi belum berhasil disimpan. Informasi hasil deteksi tetap dipertahankan. Klik Simpan Ulang untuk mengulangi penyimpanan.',
-      };
-    }
 
     const param = await parameterAktif();
     const kode = await client.query(`SELECT 'LDP-' || lpad(nextval('laporan_disparitas_seq')::text, 3, '0') AS kode`);
